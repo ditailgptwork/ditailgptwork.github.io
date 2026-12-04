@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Fine: rules and FAQ</title>
+<meta name="description" content="How Not Fine grades the air (the WHO 2021 24-hour guideline), where its numbers come from, how it handles forecasts, and which parts are the app's own rules.">
+<link rel="alternate" hreflang="en" href="https://ditailgptwork.github.io/honest-air/faq.html">
+<link rel="alternate" hreflang="ko" href="https://ditailgptwork.github.io/honest-air/faq-ko.html">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px; line-height: 1.65; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.12rem; margin-top: 1.9rem; }
+  .meta, .muted { color: #555; font-size: 0.9rem; }
+  .box { background: #f4f6f8; border-radius: 12px; padding: 4px 16px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.6rem 0; }
+  th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; white-space: nowrap; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.g { white-space: nowrap; }
+  th:last-child, td:last-child { min-width: 11em; }
+  .chip { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 6px; vertical-align: -0.05em; }
+  a { color: #1565c0; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #121212; } .meta, .muted { color: #aaa; } th, td { border-color: #333; } .box { background: #1e1f22; } a { color: #90caf9; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Not Fine: rules and FAQ</h1>
+<p class="meta">As of 4 December 2026 · App: Not Fine, formerly Honest Air · Developer: Ditail Labs · Contact: ditaillabs@gmail.com · <a href="faq-ko.html">한국어</a></p>
+
+<div class="box">
+<p><b>At a glance.</b> The air grade is a multiple of the WHO 2021 air quality guideline’s 24-hour level (PM2.5 15, PM10 45 µg/m³). Weather is passed on as each agency issues it. The 24-hour air chart is a model calculation, and the screen says so. Outfit, umbrella, mask and scent suggestions are the app’s own rules. Not Fine is not affiliated with the WHO or any government agency and issues no official forecasts or warnings.</p>
+</div>
+
+<h2>What the app does not do</h2>
+<ul>
+<li>It issues no weather forecast of its own. Weather is passed on as issued.</li>
+<li>It issues no official alerts or warnings. Those come from each country’s agencies.</li>
+<li>It does not change a grade an agency publishes. In Korean cities the AirKorea grade is shown exactly as published.</li>
+<li>It does not collect or sell location. Coordinates never leave the phone.</li>
+<li>Ads do not change grades, numbers or suggestions.</li>
+</ul>
+
+<h2>How is the grade set?</h2>
+<p>The latest hour’s PM2.5 is divided by 15 and PM10 by 45. The higher of the two multiples sets one of eight grades. Each boundary includes its own value, so PM2.5 of exactly 15 is Good.</p>
+<div class="scroll"><table>
+<tr><th>Grade</th><th>Multiple (up to)</th><th>PM2.5</th><th>PM10</th><th>Where the boundary comes from</th></tr>
+<tr><td class="g"><span class="chip" style="background:#0D47A1"></span>Excellent</td><td class="n">0.5</td><td class="n">7.5</td><td class="n">22.5</td><td>half the guideline</td></tr>
+<tr><td class="g"><span class="chip" style="background:#1777CA"></span>Good</td><td class="n">1</td><td class="n">15</td><td class="n">45</td><td>WHO 24-hour guideline</td></tr>
+<tr><td class="g"><span class="chip" style="background:#008476"></span>Okay</td><td class="n">1.33</td><td class="n">20</td><td class="n">60</td><td>a step the app adds between the guideline and interim target 4</td></tr>
+<tr><td class="g"><span class="chip" style="background:#4F812C"></span>Fair</td><td class="n">1.67</td><td class="n">25</td><td class="n">75</td><td>PM2.5 interim target 4 (25)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#F9A825"></span>Poor</td><td class="n">2.5</td><td class="n">37.5</td><td class="n">112.5</td><td>interim target 3 (37.5)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#CC4800"></span>Bad</td><td class="n">3.33</td><td class="n">50</td><td class="n">150</td><td>interim target 2 (50)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#B71C1C"></span>Very bad</td><td class="n">5</td><td class="n">75</td><td class="n">225</td><td>interim target 1 (75)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#4A148C"></span>Worst</td><td class="n">over 5</td><td class="n">over 75</td><td class="n">over 225</td><td>beyond interim target 1</td></tr>
+</table></div>
+<p class="muted">Values in µg/m³. Interim targets are the 24-hour steps the WHO sets on the way to the guideline. The PM10 column applies the same multiples, so it does not line up exactly with the WHO’s PM10 interim targets (50, 75, 100, 150).</p>
+
+<h2>Why compare one hour with a 24-hour guideline?</h2>
+<p>The WHO guideline is a 24-hour average. Waiting for the day’s average would leave the question “can I open the window now?” unanswered, so the app puts the latest hour on the same scale. Read the multiple as “if the air stayed like this all day”. One high hour does not mean the daily average is that high.</p>
+
+<h2>Why does it differ from the local index?</h2>
+<p>The scales differ. As of December 2026, Korea’s PM2.5 grade calls 16 to 35 µg/m³ “moderate”, and the US EPA index starts “moderate” above 9. The WHO 24-hour guideline is 15. So PM2.5 of 30 is moderate on both local indexes and 2×, Poor, in this app. In Korean cities the AirKorea 1-hour grade is shown as published, and the app also gives the US EPA category for the same reading, so no scale is hidden.</p>
+
+<h2>Where do the numbers come from?</h2>
+<p>The number for now is a nearby station measured within the last 3 hours, with reference monitors before low-cost sensors. In Korea it is AirKorea’s real-time value as published. Elsewhere station data comes through OpenAQ, and only data whose licence allows commercial use is used. With no usable reading, the app uses the Copernicus Atmosphere Monitoring Service (CAMS) model, matched to a reading from the last 6 hours when there is one; in Korea the model is never adjusted with readings. The screen says whether a number is a measurement, a matched model value or a model value.</p>
+
+<h2>Is the 24-hour chart a forecast?</h2>
+<p>The 24-hour air chart is calculated from the CAMS model, so the screen labels it “Model estimate · not an official forecast”. In Korean cities the day-by-day PM outlook is AirKorea’s forecast, carried over as issued. The app does not present its own calculations as an official forecast.</p>
+
+<h2>Where does the weather come from?</h2>
+<p>The Korea Meteorological Administration in Korea, the Japan Meteorological Agency in Japan, and MET Norway everywhere else, passed on as issued. The app does not edit temperature or rain forecasts or make its own. Where a country’s rules call for it, the weather or forecast parts are switched off there.</p>
+
+<h2>Celsius or Fahrenheit?</h2>
+<p>The phone decides. On Android 14 and later, the temperature unit chosen in regional preferences is used; otherwise the region sets it (°F in the United States and a few other places, °C elsewhere). From version 0.7.5 the widget and the weather card show a thermometer: the −15 to 40 °C scale in its colours, the next 24 hours’ low to high lit, and a white dot at the temperature now.</p>
+
+<h2>Who decides the outfit, umbrella, mask and scent tips?</h2>
+<p>They are the app’s rules, applied to the agency’s forecast (temperature, feels-like, chance of rain, rain amount) and to the air grade, and the screen marks them “App rule”. They are not medical advice. With asthma or a heart or lung condition, a clinician’s guidance comes first.</p>
+
+<h2>What is “Last 30 days: the KMA forecast rain N times, it came M”?</h2>
+<p>A record, for Korean cities, of how often the Korea Meteorological Administration’s rain call came true. Each evening the first KMA short-range forecast read at or after 18:00 is checked for rain or snow in any hour from 06:00 to 21:00 the next day. The next day the nearest KMA surface station (ASOS) is checked hour by hour, and any hour with 0.1 mm or more counts as “it came”. The line appears only after at least 10 recorded days with at least 3 rain calls. No forecast of the app’s own goes into it; it sets the agency’s forecast beside the agency’s observation.</p>
+
+<h2>What is the radiation number?</h2>
+<p>For Korean cities within 30 km of a nuclear plant (today Busan and Ulsan), the app shows the real-time ambient gamma dose rate that Korea Hydro &amp; Nuclear Power publishes around the plant: the median of its monitoring posts in μSv/h, and, once three days are recorded, the area’s own range over the last seven days. The app does not judge the number safe or unsafe and uses no alarm words. The comparison it offers is the area’s recent range.</p>
+
+<h2>Why does the whale change?</h2>
+<p>The breath whale acts out what each grade suggests. In clean air it blows its breath up like a fountain into a small cloud; as the air gets worse it puts on a mask and saves its breath; in very bad air it stays inside its own air bubble. Its body is always a white cloud, and the grade’s colour is on the card behind it.</p>
+
+<h2>Why is my number different from another app?</h2>
+<p>Different stations, times and scales give different numbers. The app’s “Cross-check” card puts official monitors, low-cost sensors and the European model (CAMS) side by side. When the model differs from the reading now by more than 1.5 times, the screen says “Go by the station reading for now”.</p>
+
+<h2>Where do ads appear?</h2>
+<p>Only in fixed places. Ads carry an “Ad” label, and when no ad comes the space folds away instead of staying empty. There are no full-screen ads, and none in notifications, the widget or the share card. Ads have no effect on grades, numbers or suggestions.</p>
+
+<h2>Location and privacy</h2>
+<p>Coordinates never leave the phone. The app downloads one file per country and picks the nearest city on the phone. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Found a mistake?</h2>
+<p>Write to ditaillabs@gmail.com. Once it is confirmed, this page and the app are fixed together and the date at the top changes.</p>
+
+<p class="muted">Sources: Generated using Copernicus Atmosphere Monitoring Service information 2026 · OpenAQ (per-provider licences) · MET Norway (CC BY 4.0) · Korea Meteorological Administration (KOGL Type 1) · 出典：気象庁ホームページ · Korea Environment Corporation, AirKorea (KOGL Type 3) · Korea Hydro &amp; Nuclear Power · U.S. Geological Survey</p>
+</main>
+</body>
+</html>

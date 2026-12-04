@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Fine 기준과 자주 묻는 질문</title>
+<meta name="description" content="Not Fine 공기 등급의 기준(WHO 2021 24시간 권고치), 숫자의 출처, 예보를 다루는 방식, 앱 규칙을 한곳에 정리했어요.">
+<link rel="alternate" hreflang="ko" href="https://ditailgptwork.github.io/honest-air/faq-ko.html">
+<link rel="alternate" hreflang="en" href="https://ditailgptwork.github.io/honest-air/faq.html">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px; line-height: 1.7; color: #1b1b1b; background: #fff; word-break: keep-all; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.12rem; margin-top: 1.9rem; }
+  .meta, .muted { color: #555; font-size: 0.9rem; }
+  .box { background: #f4f6f8; border-radius: 12px; padding: 4px 16px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.6rem 0; }
+  th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; white-space: nowrap; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.g { white-space: nowrap; }
+  th:last-child, td:last-child { min-width: 11em; }
+  .chip { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 6px; vertical-align: -0.05em; }
+  a { color: #1565c0; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #121212; } .meta, .muted { color: #aaa; } th, td { border-color: #333; } .box { background: #1e1f22; } a { color: #90caf9; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Not Fine 기준과 자주 묻는 질문</h1>
+<p class="meta">2026년 12월 4일 기준 · 앱 Not Fine(옛 이름 Honest Air) · 만든 곳 Ditail Labs · 문의 ditaillabs@gmail.com · <a href="faq.html">English</a></p>
+
+<div class="box">
+<p><b>한눈에.</b> 공기 등급은 WHO 2021 대기질 지침의 24시간 권고치(초미세먼지 15, 미세먼지 45 µg/m³)를 1배로 둔 배수예요. 날씨는 각 나라 기관이 발표한 그대로 전하고, 공기 24시간 그래프는 모델 계산값이라 화면에 그렇게 적어요. 옷·우산·마스크·향 추천은 앱이 정한 규칙이에요. Not Fine는 WHO나 정부 기관과 관련이 없고, 공식 예보나 경보를 내지 않아요.</p>
+</div>
+
+<h2>이 앱이 하지 않는 것</h2>
+<ul>
+<li>자체 날씨 예보를 발표하지 않아요. 날씨는 기관 발표를 그대로 옮겨요.</li>
+<li>공식 주의보나 경보를 내지 않아요. 주의보와 경보는 각 나라 기관 발표가 기준이에요.</li>
+<li>기관이 발표한 등급을 고치지 않아요. 한국 도시의 에어코리아 등급은 발표 그대로 보여줘요.</li>
+<li>위치를 모으거나 팔지 않아요. 좌표는 휴대폰 밖으로 나가지 않아요.</li>
+<li>광고가 등급, 숫자, 추천을 바꾸지 않아요.</li>
+</ul>
+
+<h2>등급은 어떻게 매기나요?</h2>
+<p>최근 1시간 초미세먼지(PM2.5)를 15로, 미세먼지(PM10)를 45로 나눠 몇 배인지 구하고, 둘 중 높은 쪽으로 8단계를 정해요. 각 경계는 그 값까지 포함해요. 초미세먼지가 정확히 15면 '좋음'이에요.</p>
+<div class="scroll"><table>
+<tr><th>등급</th><th>배수(이하)</th><th>초미세먼지</th><th>미세먼지</th><th>경계의 근거</th></tr>
+<tr><td class="g"><span class="chip" style="background:#0D47A1"></span>최고</td><td class="n">0.5</td><td class="n">7.5</td><td class="n">22.5</td><td>권고치의 절반</td></tr>
+<tr><td class="g"><span class="chip" style="background:#1777CA"></span>좋음</td><td class="n">1</td><td class="n">15</td><td class="n">45</td><td>WHO 24시간 권고치</td></tr>
+<tr><td class="g"><span class="chip" style="background:#008476"></span>양호</td><td class="n">1.33</td><td class="n">20</td><td class="n">60</td><td>권고치와 잠정목표 4단계 사이를 앱이 나눈 구간</td></tr>
+<tr><td class="g"><span class="chip" style="background:#4F812C"></span>보통</td><td class="n">1.67</td><td class="n">25</td><td class="n">75</td><td>초미세먼지 잠정목표 4단계(25)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#F9A825"></span>나쁨</td><td class="n">2.5</td><td class="n">37.5</td><td class="n">112.5</td><td>잠정목표 3단계(37.5)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#CC4800"></span>상당히 나쁨</td><td class="n">3.33</td><td class="n">50</td><td class="n">150</td><td>잠정목표 2단계(50)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#B71C1C"></span>매우 나쁨</td><td class="n">5</td><td class="n">75</td><td class="n">225</td><td>잠정목표 1단계(75)</td></tr>
+<tr><td class="g"><span class="chip" style="background:#4A148C"></span>최악</td><td class="n">5 초과</td><td class="n">75 초과</td><td class="n">225 초과</td><td>잠정목표 1단계를 넘음</td></tr>
+</table></div>
+<p class="muted">단위는 µg/m³예요. 잠정목표는 WHO가 권고치에 이르기 전 단계로 제시한 24시간 값이에요. 미세먼지 칸은 같은 배수를 적용한 값이라 WHO의 미세먼지 잠정목표(50·75·100·150)와 정확히 겹치지는 않아요.</p>
+
+<h2>왜 1시간 값을 24시간 권고치와 비교하나요?</h2>
+<p>WHO 권고치는 24시간 평균 기준이에요. 하루 평균이 나올 때까지 기다리면 지금 창문을 열어도 되는지 답할 수 없어서, 앱은 최근 1시간 값을 같은 눈금에 올려요. 그래서 배수는 "지금 공기가 하루 내내 이어진다면"에 가까운 읽기예요. 한 시간 높았다고 하루 평균도 그만큼 높다는 뜻은 아니에요.</p>
+
+<h2>한국 등급(에어코리아)과 왜 다르게 나오나요?</h2>
+<p>눈금이 달라서예요. 2026년 12월 현재 한국 초미세먼지 등급은 16~35 µg/m³를 '보통'으로 보고, WHO 24시간 권고치는 15예요. 그래서 초미세먼지 30은 한국 등급으로 '보통', 이 앱에서는 2배인 '나쁨'으로 나와요. 한국 도시에서는 한국환경공단(에어코리아)이 발표한 1시간 등급도 화면에 그대로 함께 보여주고, 같은 값을 미국 EPA 기준으로 본 단계도 앱 안에 적어요. 여러 눈금을 나란히 두면 어느 쪽 판단도 가려지지 않아요.</p>
+
+<h2>숫자는 어디서 오나요?</h2>
+<p>지금 값은 3시간 안에 잰 가까운 측정소 값을 먼저 써요. 공식 측정소를 민간 센서보다 먼저 쓰고, 한국은 에어코리아 실시간 값을 발표 그대로 써요. 다른 나라 측정소 값은 OpenAQ를 거치며, 상업적 이용이 허락된 자료만 써요. 쓸 측정값이 없으면 유럽 코페르니쿠스 대기감시서비스(CAMS) 모델값을 쓰고, 6시간 안의 측정값이 있으면 그 값에 맞춰 보정해요. 한국은 측정값으로 모델을 보정하지 않아요. 화면에는 측정값인지, 보정한 모델인지, 모델값인지 적어요.</p>
+
+<h2>24시간 그래프는 예보인가요?</h2>
+<p>공기 24시간 그래프는 CAMS 모델로 계산한 값이에요. 그래서 화면에 '모델 추정 · 공식 예보 아님'이라고 적어요. 한국 도시의 날짜별 미세먼지 예보 칸은 에어코리아가 발표한 예보를 그대로 옮겨요. 앱이 계산한 값을 공식 예보처럼 내놓지 않아요.</p>
+
+<h2>날씨는 어디서 오나요?</h2>
+<p>한국은 기상청 단기예보, 일본은 일본 기상청, 그 밖의 나라는 노르웨이 기상청(MET Norway) 예보를 발표된 그대로 전해요. 앱이 기온이나 강수 예보를 고치거나 따로 예측하지 않아요. 나라 규정에 따라 일부 나라에서는 날씨나 예보 칸을 끄기도 해요.</p>
+
+<h2>온도는 섭씨인가요, 화씨인가요?</h2>
+<p>휴대폰 설정을 따라요. Android 14 이상에서 지역 설정의 온도 단위를 고르면 그 단위로 보여주고, 아니면 지역 기준(미국 등은 °F, 그 밖은 °C)을 따라요. 0.7.5부터 위젯과 날씨 카드에 온도계가 들어가요. −15~40 °C 눈금을 색으로 깔고, 앞으로 24시간의 최저~최고 구간을 밝게, 지금 기온을 흰 점으로 찍어요.</p>
+
+<h2>옷·우산·마스크·향 추천은 누가 정하나요?</h2>
+<p>앱이 정한 규칙이에요. 기관 예보(기온, 체감온도, 비 올 확률, 강수량)와 공기 등급에 정해진 규칙을 적용하고, 화면에는 '앱 규칙'이라고 붙여요. 의료 조언은 아니에요. 천식이나 심장·폐 질환이 있으면 의료진 안내가 먼저예요.</p>
+
+<h2>'최근 30일 기상청 비 예보 N번 중 M번 실제로 왔어요'는 무엇인가요?</h2>
+<p>한국 도시에서 기상청 비 예보가 얼마나 맞았는지 센 기록이에요. 매일 18시 이후 처음 받은 기상청 단기예보에서 '내일 6~21시 중 한 시간이라도 비나 눈'인지 적어두고, 다음 날 가장 가까운 기상청 종관기상관측(ASOS) 지점의 시간별 강수량과 맞춰봐요. 0.1 mm 이상 내린 시간이 있으면 '왔음'으로 세요. 기록된 날이 10일 이상이고 비 예보가 3번 이상일 때만 보여줘요. 앱이 만든 예보는 들어가지 않고, 기상청 예보와 관측을 나란히 적은 기록이에요.</p>
+
+<h2>방사선 수치는 무엇인가요?</h2>
+<p>원전에서 30 km 안에 있는 한국 도시(지금은 부산과 울산)에 한국수력원자력이 공개하는 원전 주변 실시간 공간 감마선량을 보여줘요. 여러 측정 지점 값의 중앙값을 μSv/h로 적고, 기록이 3일 이상 쌓이면 그 지역의 최근 7일 범위를 옆에 둬요. 앱은 이 숫자로 안전이나 위험을 판정하지 않고, 경보 단어도 쓰지 않아요. 비교 기준은 그 지역의 최근 범위예요.</p>
+
+<h2>고래 모습은 왜 바뀌나요?</h2>
+<p>숨고래는 등급마다 그 등급에서 권하는 행동을 해요. 공기가 좋으면 분수처럼 숨을 뿜어 작은 구름을 만들고, 나빠지면 마스크를 쓰고 숨을 아끼고, 아주 나쁘면 자기 공기방울 안에 머물러요. 몸은 늘 흰 구름이고, 등급 색은 카드 배경이 맡아요.</p>
+
+<h2>다른 앱과 숫자가 다를 때는?</h2>
+<p>측정소, 측정 시각, 기준이 다르면 숫자도 달라요. 앱 안의 '교차 확인' 카드에서 공식 측정소, 민간 센서, 유럽 모델(CAMS)을 나란히 보여줘요. 모델값이 지금 측정값과 1.5배 넘게 다르면 화면에 '지금은 측정값을 따르세요'라고 적어요.</p>
+
+<h2>광고는 어디에 나오나요?</h2>
+<p>정해진 자리에만 나와요. 광고에는 '광고' 표시가 붙고, 광고가 오지 않으면 빈자리를 남기지 않고 접어요. 전면 광고는 없고, 알림·위젯·공유 카드에는 광고가 없어요. 광고는 등급, 숫자, 추천에 영향을 주지 않아요.</p>
+
+<h2>위치와 개인정보는?</h2>
+<p>좌표는 휴대폰 밖으로 나가지 않아요. 앱은 나라 단위 파일만 내려받고, 가까운 도시는 휴대폰 안에서 골라요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침(영문)</a>에 있어요.</p>
+
+<h2>틀린 내용을 발견하면?</h2>
+<p>ditaillabs@gmail.com으로 알려주세요. 확인되면 이 페이지와 앱을 함께 고치고, 고친 날짜를 맨 위에 적어요.</p>
+
+<p class="muted">자료 출처: Generated using Copernicus Atmosphere Monitoring Service information 2026 · OpenAQ(측정소별 라이선스) · MET Norway(CC BY 4.0) · 기상청(공공누리 제1유형) · 出典：気象庁ホームページ · 한국환경공단 에어코리아(공공누리 제3유형) · 한국수력원자력 · U.S. Geological Survey</p>
+</main>
+</body>
+</html>
