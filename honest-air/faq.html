@@ -23,12 +23,13 @@
   .chip { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 6px; vertical-align: -0.05em; }
   a { color: #1565c0; }
   @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #121212; } .meta, .muted { color: #aaa; } th, td { border-color: #333; } .box { background: #1e1f22; } a { color: #90caf9; } }
+  ul.src li { overflow-wrap: anywhere; margin: 0.35rem 0; }
 </style>
 </head>
 <body>
 <main>
 <h1>Not Fine: rules and FAQ</h1>
-<p class="meta">As of 4 December 2026 · App: Not Fine, formerly Honest Air · Developer: Ditail Labs · Contact: ditaillabs@gmail.com · <a href="faq-ko.html">한국어</a></p>
+<p class="meta">As of 19 December 2026 · App: Not Fine, formerly Honest Air · Developer: Ditail Labs · Contact: ditaillabs@gmail.com · <a href="faq-ko.html">한국어</a></p>
 
 <div class="box">
 <p><b>At a glance.</b> The air grade is a multiple of the WHO 2021 air quality guideline’s 24-hour level (PM2.5 15, PM10 45 µg/m³). Weather is passed on as each agency issues it. The 24-hour air chart is a model calculation, and the screen says so. Outfit, umbrella, mask and scent suggestions are the app’s own rules. Not Fine is not affiliated with the WHO or any government agency and issues no official forecasts or warnings.</p>
@@ -100,7 +101,18 @@
 <h2>Found a mistake?</h2>
 <p>Write to ditaillabs@gmail.com. Once it is confirmed, this page and the app are fixed together and the date at the top changes.</p>
 
-<p class="muted">Sources: Generated using Copernicus Atmosphere Monitoring Service information 2026 · OpenAQ (per-provider licences) · MET Norway (CC BY 4.0) · Korea Meteorological Administration (KOGL Type 1) · 出典：気象庁ホームページ · Korea Environment Corporation, AirKorea (KOGL Type 3) · Korea Hydro &amp; Nuclear Power · U.S. Geological Survey</p>
+<h2 id="sources">Sources (official links)</h2>
+<p>Not Fine is an independent app. It is not affiliated with, endorsed by or representing the WHO, the US EPA or any other government agency. Every source the app uses is listed here with its official link, the same list as in the Google Play description.</p>
+<ul class="src">
+<li>Air quality model: Copernicus Atmosphere Monitoring Service (CAMS) <a href="https://atmosphere.copernicus.eu">https://atmosphere.copernicus.eu</a> · Generated using Copernicus Atmosphere Monitoring Service information 2026</li>
+<li>Station data platform: OpenAQ (per-provider licences) <a href="https://openaq.org">https://openaq.org</a></li>
+<li>Monitoring networks: US EPA AirNow <a href="https://www.airnow.gov">https://www.airnow.gov</a> · European Environment Agency <a href="https://www.eea.europa.eu">https://www.eea.europa.eu</a> · AirKorea, Korea Environment Corporation (KOGL Type 3) <a href="https://www.airkorea.or.kr">https://www.airkorea.or.kr</a> · Japan Ministry of the Environment (Soramame) <a href="https://soramame.env.go.jp">https://soramame.env.go.jp</a> · EPA Ghana <a href="https://www.epa.gov.gh">https://www.epa.gov.gh</a> · London Air Quality Network <a href="https://www.londonair.org.uk">https://www.londonair.org.uk</a> · AirGradient <a href="https://www.airgradient.com">https://www.airgradient.com</a> · Clarity <a href="https://www.clarity.io">https://www.clarity.io</a> · Palas <a href="https://www.palas.de">https://www.palas.de</a></li>
+<li>Weather: Korea Meteorological Administration (KOGL Type 1) <a href="https://www.kma.go.kr">https://www.kma.go.kr</a> · Japan Meteorological Agency (出典：気象庁ホームページ) <a href="https://www.jma.go.jp">https://www.jma.go.jp</a> · MET Norway (CC BY 4.0) <a href="https://www.met.no">https://www.met.no</a></li>
+<li>Earthquakes: US Geological Survey <a href="https://earthquake.usgs.gov">https://earthquake.usgs.gov</a></li>
+<li>Radiation near nuclear power plants in Korea: Korea Hydro &amp; Nuclear Power (KHNP) <a href="https://www.khnp.co.kr">https://www.khnp.co.kr</a></li>
+<li>Guidelines and index: WHO Air Quality Guidelines 2021 <a href="https://www.who.int/publications/i/item/9789240034228">https://www.who.int/publications/i/item/9789240034228</a> · US EPA Air Quality Index <a href="https://www.airnow.gov/aqi/aqi-basics/">https://www.airnow.gov/aqi/aqi-basics/</a></li>
+</ul>
+<p class="muted">The “What to do now” advice is the app’s own rule, keyed to the WHO guideline and the US EPA AQI above. It is general information, not medical advice.</p>
 </main>
 </body>
 </html>

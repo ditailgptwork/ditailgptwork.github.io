@@ -23,12 +23,13 @@
   .chip { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 6px; vertical-align: -0.05em; }
   a { color: #1565c0; }
   @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #121212; } .meta, .muted { color: #aaa; } th, td { border-color: #333; } .box { background: #1e1f22; } a { color: #90caf9; } }
+  ul.src li { overflow-wrap: anywhere; margin: 0.35rem 0; }
 </style>
 </head>
 <body>
 <main>
 <h1>Not Fine 기준과 자주 묻는 질문</h1>
-<p class="meta">2026년 12월 4일 기준 · 앱 Not Fine(옛 이름 Honest Air) · 만든 곳 Ditail Labs · 문의 ditaillabs@gmail.com · <a href="faq.html">English</a></p>
+<p class="meta">2026년 12월 19일 기준 · 앱 Not Fine(옛 이름 Honest Air) · 만든 곳 Ditail Labs · 문의 ditaillabs@gmail.com · <a href="faq.html">English</a></p>
 
 <div class="box">
 <p><b>한눈에.</b> 공기 등급은 WHO 2021 대기질 지침의 24시간 권고치(초미세먼지 15, 미세먼지 45 µg/m³)를 1배로 둔 배수예요. 날씨는 각 나라 기관이 발표한 그대로 전하고, 공기 24시간 그래프는 모델 계산값이라 화면에 그렇게 적어요. 옷·우산·마스크·향 추천은 앱이 정한 규칙이에요. Not Fine는 WHO나 정부 기관과 관련이 없고, 공식 예보나 경보를 내지 않아요.</p>
@@ -100,7 +101,18 @@
 <h2>틀린 내용을 발견하면?</h2>
 <p>ditaillabs@gmail.com으로 알려주세요. 확인되면 이 페이지와 앱을 함께 고치고, 고친 날짜를 맨 위에 적어요.</p>
 
-<p class="muted">자료 출처: Generated using Copernicus Atmosphere Monitoring Service information 2026 · OpenAQ(측정소별 라이선스) · MET Norway(CC BY 4.0) · 기상청(공공누리 제1유형) · 出典：気象庁ホームページ · 한국환경공단 에어코리아(공공누리 제3유형) · 한국수력원자력 · U.S. Geological Survey</p>
+<h2 id="sources">출처(공식 링크)</h2>
+<p>Not Fine은 독립 앱이에요. WHO, 미국 환경보호청(US EPA), 그 밖의 어떤 정부 기관과도 제휴하지 않았고 승인받지 않았으며 이들을 대표하지 않아요. 앱이 쓰는 출처는 Google Play 설명과 같은 목록으로, 공식 링크와 함께 여기에 모두 적어 두었어요.</p>
+<ul class="src">
+<li>대기질 모델: Copernicus Atmosphere Monitoring Service (CAMS) <a href="https://atmosphere.copernicus.eu">https://atmosphere.copernicus.eu</a> · Generated using Copernicus Atmosphere Monitoring Service information 2026</li>
+<li>측정소 데이터 플랫폼: OpenAQ(측정소별 라이선스) <a href="https://openaq.org">https://openaq.org</a></li>
+<li>대기 측정망: US EPA AirNow <a href="https://www.airnow.gov">https://www.airnow.gov</a> · European Environment Agency <a href="https://www.eea.europa.eu">https://www.eea.europa.eu</a> · 한국환경공단 에어코리아(공공누리 제3유형) <a href="https://www.airkorea.or.kr">https://www.airkorea.or.kr</a> · 일본 환경성 대기오염물질 광역감시시스템(Soramame) <a href="https://soramame.env.go.jp">https://soramame.env.go.jp</a> · EPA Ghana <a href="https://www.epa.gov.gh">https://www.epa.gov.gh</a> · London Air Quality Network <a href="https://www.londonair.org.uk">https://www.londonair.org.uk</a> · AirGradient <a href="https://www.airgradient.com">https://www.airgradient.com</a> · Clarity <a href="https://www.clarity.io">https://www.clarity.io</a> · Palas <a href="https://www.palas.de">https://www.palas.de</a></li>
+<li>날씨: 기상청(공공누리 제1유형) <a href="https://www.kma.go.kr">https://www.kma.go.kr</a> · 일본 기상청(出典：気象庁ホームページ) <a href="https://www.jma.go.jp">https://www.jma.go.jp</a> · MET Norway(CC BY 4.0) <a href="https://www.met.no">https://www.met.no</a></li>
+<li>지진: US Geological Survey <a href="https://earthquake.usgs.gov">https://earthquake.usgs.gov</a></li>
+<li>한국 원자력발전소 주변 방사선: 한국수력원자력 <a href="https://www.khnp.co.kr">https://www.khnp.co.kr</a></li>
+<li>권고치와 지수: WHO Air Quality Guidelines 2021 <a href="https://www.who.int/publications/i/item/9789240034228">https://www.who.int/publications/i/item/9789240034228</a> · US EPA Air Quality Index <a href="https://www.airnow.gov/aqi/aqi-basics/">https://www.airnow.gov/aqi/aqi-basics/</a></li>
+</ul>
+<p class="muted">‘지금 할 일’ 안내는 위의 WHO 권고치와 미국 EPA 지수를 바탕으로 앱이 정한 규칙이에요. 일반 정보이며 의학적 조언이 아니에요.</p>
 </main>
 </body>
 </html>
