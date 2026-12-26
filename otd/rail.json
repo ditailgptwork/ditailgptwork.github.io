@@ -1,0 +1,34 @@
+{
+ "v": 1,
+ "rev": 1,
+ "season": "2027-seollal",
+ "ko": "설 기차표 예매",
+ "en": "Lunar New Year train tickets",
+ "until": "2027-02-10",
+ "status": "before",
+ "days": [],
+ "past": [
+  {
+   "ko": "2026년 추석",
+   "en": "Chuseok 2026",
+   "notice": "2026-08-14",
+   "first": "2026-09-03",
+   "first_all": "2026-09-07",
+   "end": "2026-09-11"
+  },
+  {
+   "ko": "2026년 설",
+   "en": "Lunar New Year 2026",
+   "notice": "2026-01-07",
+   "first": "2026-01-15",
+   "first_all": "2026-01-19",
+   "end": "2026-01-21"
+  }
+ ],
+ "src": {
+  "ko": "한국철도공사 보도자료(2026-01-07, 2026-08-14), 이투데이 2026-09-08 보도",
+  "en": "Korea Railroad Corporation press releases (2026-01-07, 2026-08-14) and eToday, 2026-09-08",
+  "url": "https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&key=911&nttNo=27180"
+ },
+ "list_url": "https://info.korail.com/info/selectBbsNttList.do?bbsNo=199&key=911"
+}
