@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://ditailgptwork.github.io/sitemap.xml
-Sitemap: https://ditailgptwork.github.io/sitemap-2.xml
+Sitemap: https://ditailgptwork.github.io/sitemap.txt
+Sitemap: https://ditailgptwork.github.io/feed.xml
