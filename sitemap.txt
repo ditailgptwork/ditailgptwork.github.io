@@ -1,5 +1,10 @@
 https://ditailgptwork.github.io/
 https://ditailgptwork.github.io/ko/
+https://ditailgptwork.github.io/guides/clock-seconds/
+https://ditailgptwork.github.io/ko/guides/clock-seconds/
+https://ditailgptwork.github.io/ja/guides/clock-seconds/
+https://ditailgptwork.github.io/es/guides/clock-seconds/
+https://ditailgptwork.github.io/pt-br/guides/clock-seconds/
 https://ditailgptwork.github.io/clock/
 https://ditailgptwork.github.io/ko/clock/
 https://ditailgptwork.github.io/ja/clock/
