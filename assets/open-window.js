@@ -83,7 +83,7 @@
     return o;
   }
   function decide(a) { // the least bad daytime hour when no hour is within the guideline
-    if (a.hours.length < 6 || a.lim.indexOf('forecast') >= 0 || !a.fit) return null;
+    if (a.hours.length < 6 || a.lim.indexOf('forecast') >= 0 || !(a.fit || a.src === 'model')) return null;
     if (a.hours.some(function (h) { return h.r <= 1; })) return null;
     var day = a.hours.filter(function (h) { var w = wall(h.t, a.tz).h; return w >= 6 && w <= 21; }), b = null;
     day.forEach(function (h) { if (!b || h.r < b.r) b = h; });
@@ -117,10 +117,11 @@
     if (heat > v0) { v0 = heat; by = 'temp'; }
     if (heat === YES) for (k = 1; k < n; k++) { var here = hs[k][0], next = hs[k + 1] ? hs[k + 1][0] : here; if (v0 === YES) { if (here !== YES && next !== YES) { if (id === 'window' || awake(id, hourOf(k))) turn = k; break; } } else if (here === YES && next === YES && awake(id, hourOf(k))) { turn = k; break; } }
     var least = null;
-    if (v0 !== YES && turn < 0 && by === 'air' && heat === YES && sure && a.fit && id !== 'laundry') { var d = decide(a); if (d && (v0 === SHORT ? id === 'window' && d.r <= a.ratio * 0.75 : id === 'window' || byAir(id, grade(d.r)) !== NO) && d.t >= t0) least = d.t; }
+    if (v0 !== YES && turn < 0 && by === 'air' && heat === YES && sure && own && id !== 'laundry') { var d = decide(a); if (d && (v0 === SHORT ? id === 'window' && d.r <= a.ratio * 0.75 : id === 'window' || byAir(id, grade(d.r)) !== NO) && d.t >= t0) least = d.t; }
     if (least === t0) v0 = SHORT;
+    var later = v0 === NO && hs.some(function (h, i) { return i > 0 && h[0] < NO && awake(id, hourOf(i)); }); // "not today" only when no waking hour ahead is better
     return { id: id, v: v0, by: by, turn: turn > 0 ? t0 + turn * H : null, turnBy: turn > 0 ? (v0 === YES ? hs[turn][1] : by) : null, least: least,
-      all: v0 !== YES && turn < 0 && heat === YES && (sure || (by !== 'air' && !!w)) && n >= 12,
+      all: v0 !== YES && turn < 0 && heat === YES && (sure || (by !== 'air' && !!w)) && n >= 12 && !later,
       slots: heat === YES && (sure || (id === 'laundry' && a0 === YES && w)) ? hs.map(function (h, i) { return { t: t0 + i * H, v: h[0] }; }) : [] };
   }
   /** What is allowed for a short while now is told as that; a better hour takes its place only when it is within six hours, or [all]. */
