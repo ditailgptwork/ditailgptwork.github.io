@@ -1,5 +1,17 @@
 https://ditailgptwork.github.io/
 https://ditailgptwork.github.io/ko/
+https://ditailgptwork.github.io/clock/
+https://ditailgptwork.github.io/ko/clock/
+https://ditailgptwork.github.io/ja/clock/
+https://ditailgptwork.github.io/screen-time/
+https://ditailgptwork.github.io/ko/screen-time/
+https://ditailgptwork.github.io/ja/screen-time/
+https://ditailgptwork.github.io/txt-fix/
+https://ditailgptwork.github.io/ko/txt-fix/
+https://ditailgptwork.github.io/ja/txt-fix/
+https://ditailgptwork.github.io/youtube-data/
+https://ditailgptwork.github.io/ko/youtube-data/
+https://ditailgptwork.github.io/ja/youtube-data/
 https://ditailgptwork.github.io/guides/kid-screen-lock/
 https://ditailgptwork.github.io/ko/guides/kid-screen-lock/
 https://ditailgptwork.github.io/ja/guides/kid-screen-lock/
