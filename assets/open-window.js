@@ -96,8 +96,9 @@
     var t0 = starts.length ? Math.max.apply(null, starts) : Math.floor(now / H) * H;
     var near = [0, 1, 2].map(function (k) { return out[t0 + k * H]; }).filter(function (v) { return v != null; });
     var base = near.length ? near.reduce(function (p, q) { return p + q; }, 0) / near.length : 0;
-    var sure = base > 0 && keys.filter(function (t) { return t >= t0; }).length >= 6 && (a.fit || byAir(id, grade(base)) === a0);
-    function airAt(k) { var r = k === 0 || !sure ? null : out[t0 + k * H]; if (r == null) return a0; if (!a.fit && !(Math.abs(r - base) >= 0.2 && (r <= base * 0.75 || r >= base * 1.33))) return a0; return byAir(id, grade(r)); }
+    var own = a.fit || a.src === 'model'; // with no station near, the number now is the model's own
+    var sure = base > 0 && keys.filter(function (t) { return t >= t0; }).length >= 6 && (own || byAir(id, grade(base)) === a0);
+    function airAt(k) { var r = k === 0 || !sure ? null : out[t0 + k * H]; if (r == null) return a0; if (!own && !(Math.abs(r - base) >= 0.2 && (r <= base * 0.75 || r >= base * 1.33))) return a0; return byAir(id, grade(r)); }
     function wet(t) { return !w ? false : t <= t0 ? wetCode(w.code) > 0 : w.hours.some(function (h) { return h.t < t + H && h.t + H > t && h.p > 0; }); }
     var ice = !!w && w.t != null && w.t <= 0;
     function hourOf(k) { return wall(t0 + k * H, a.tz).h; }
