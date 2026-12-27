@@ -13,7 +13,7 @@
     yes: '좋아요', until: '%s까지 좋아요', short: '짧게만', from: '%s부터 좋아요', fromT: '내일 %s부터 좋아요', no: '지금은 안 돼요', noDay: '오늘은 안 돼요', least: '그나마 %s', leastT: '그나마 내일 %s', leastN: '지금이 그나마 나아요',
     act: { window: '창문 열기', run: '밖에서 운동', kids: '아이랑 외출', laundry: '빨래 널기', walk: '산책', dog: '강아지 산책', bike: '자전거', car: '세차' },
     wx: ['맑음', '흐림', '안개', '이슬비', '비', '눈', '소나기', '뇌우'], now: '지금 %s', at: '%s부터', feels: '체감 %s', model: '모델 추정', limited: '이 나라는 현지 규정에 따라 예보나 날씨를 보여 주지 않아요.',
-    station: '측정소', near: '가까운 측정소로 보정한 모델', mod: '모델 값', km: ' km', reading: '%s 측정', src: '자료', more: '칸을 누르면 시간별로 보여요.', hour: function (h, m) { return m ? pad(h) + ':' + pad(m) : h + '시'; }
+    station: '측정소', near: '가까운 측정소로 보정한 모델', mod: '모델 값', km: ' km', reading: '%s 측정', src: '자료', more: '칸을 누르면 시간별로 보여요.', share: '공유', copied: '주소를 복사했어요', hour: function (h, m) { return m ? pad(h) + ':' + pad(m) : h + '시'; }
   } : {
     title: 'Is now a good time?', city: 'City', home: '', world: '', load: 'Loading', none: 'There is no reading for this city right now.', err: 'The data did not load. Please try again in a moment.',
     x: function (v) { return v + '×'; }, of: function (v) { return v + '× the WHO 24-hour guideline'; }, aqi: 'US AQI ', kr: 'AirKorea ',
@@ -21,7 +21,7 @@
     yes: 'Good now', until: 'Good until %s', short: 'Keep it short', from: 'Good from %s', fromT: 'Good from %s tomorrow', no: 'Not now', noDay: 'Not today', least: 'Least bad at %s', leastT: 'Least bad at %s tomorrow', leastN: 'Least bad right now',
     act: { window: 'Open windows', run: 'Outdoor workout', kids: 'Out with kids', laundry: 'Hang laundry', walk: 'Take a walk', dog: 'Walk the dog', bike: 'Bike ride', car: 'Wash the car' },
     wx: ['Clear', 'Cloudy', 'Fog', 'Drizzle', 'Rain', 'Snow', 'Showers', 'Thunderstorm'], now: '%s now', at: 'from %s', feels: 'feels %s', model: 'model estimate', limited: 'Local rules leave forecasts or weather off for this country.',
-    station: 'station', near: 'model fitted to a nearby station', mod: 'model value', km: ' km', reading: 'read %s', src: 'Data', more: 'Tap a tile for its day, hour by hour.', hour: function (h, m) { return pad(h) + ':' + pad(m); }
+    station: 'station', near: 'model fitted to a nearby station', mod: 'model value', km: ' km', reading: 'read %s', src: 'Data', more: 'Tap a tile for its day, hour by hour.', share: 'Share', copied: 'Link copied', hour: function (h, m) { return pad(h) + ':' + pad(m); }
   };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function f(s, a) { return s.replace('%s', a); }
@@ -142,7 +142,10 @@
     '.owg i{flex:none;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center}.owg small{display:block;font-size:.8rem;color:#3A4654;line-height:1.3}.owg em{display:block;font-style:normal;font-weight:800;font-size:.96rem;line-height:1.3}' +
     '.owd{margin-top:10px;padding:14px;border-radius:18px;background:var(--bg)}.owd b{display:block;margin-bottom:8px}.ows{display:flex;gap:2px}.ows u{flex:1;text-decoration:none;font-size:.68rem;color:var(--mut);text-align:center;white-space:nowrap}.ows u:before{content:"";display:block;height:24px;border-radius:4px;background:var(--k);margin-bottom:4px;opacity:var(--o,1);box-shadow:var(--r,none)}' +
     '.owd p,.own{font-size:.84rem;color:var(--mut);margin:8px 0 0}.own{padding:0 6px}';
+  css.textContent += '.owt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#owshare{font:inherit;font-weight:700;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}';
   document.head.appendChild(css);
+  // a link shared from the app: its store button is counted as a share
+  if (/[?&]s=app\b/.test(location.search)) document.querySelectorAll('a.cta[href*="com.ditail.honestair"]').forEach(function (a) { a.href = a.href.replace(/utm_content%3D[a-z-]+/, 'utm_content%3Dshare'); });
   var byId = {}; C.forEach(function (c) { byId[c[0]] = c; });
   function store(v) { try { if (v == null) return localStorage.getItem('nf_city'); localStorage.setItem('nf_city', v); } catch (e) { } return null; }
   function pick() {
@@ -161,10 +164,16 @@
     return '<optgroup label="' + S.home + '">' + l.filter(function (c) { return c[2] === 'KR'; }).map(opt).join('') + '</optgroup><optgroup label="' + S.world + '">' + l.filter(function (c) { return c[2] !== 'KR'; }).map(opt).join('') + '</optgroup>';
   }
   var city = pick(), open = null, last = null;
-  box.innerHTML = '<label><span style="position:absolute;clip:rect(0 0 0 0)">' + S.city + '</span><select id="owsel">' + options(city) + '</select></label><div class="owc" id="owout"><div class="owb"><p class="own">' + S.load + '</p></div></div>';
+  box.innerHTML = '<div class="owt"><label><span style="position:absolute;clip:rect(0 0 0 0)">' + S.city + '</span><select id="owsel">' + options(city) + '</select></label><button id="owshare" type="button">' + S.share + '</button></div><div class="owc" id="owout"><div class="owb"><p class="own">' + S.load + '</p></div></div>';
   var out = document.getElementById('owout');
   document.getElementById('owsel').addEventListener('change', function (e) { city = e.target.value; open = null; store(city); load(); });
   out.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; open = open === b.dataset.id ? null : b.dataset.id; draw(); var n = out.querySelector('button[data-id="' + b.dataset.id + '"]'); if (n) n.focus({ preventScroll: true }); });
+  document.getElementById('owshare').addEventListener('click', function (e) {
+    var b = e.currentTarget, url = location.origin + location.pathname + '?city=' + city, a = last && last.rec ? read(last.rec, Date.now()) : null;
+    var line = name(byId[city]) + (a && !(a.age >= 6) ? ' · ' + ['window', 'run'].map(function (i) { return S.act[i] + ': ' + phrase(say(i, a, Date.now()), a, Date.now()); }).join(' · ') : '');
+    if (navigator.share) navigator.share({ title: document.title, text: line, url: url }).catch(function () { });
+    else if (navigator.clipboard) navigator.clipboard.writeText(line + '\n' + url).then(function () { b.textContent = S.copied; setTimeout(function () { b.textContent = S.share; }, 2000); });
+  });
   function msg(t) { out.innerHTML = '<div class="owb"><p class="own">' + esc(t) + '</p></div>'; }
   function load() {
     msg(S.load); var want = city;
