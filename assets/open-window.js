@@ -10,7 +10,7 @@
     title: '지금 해도 될까?', city: '도시', home: '국내', world: '해외', load: '불러오는 중이에요', none: '지금은 이 도시의 측정값이 없어요.', err: '자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.',
     x: function (v) { return v + '배'; }, of: function (v) { return 'WHO 하루 권고치의 ' + v + '배'; }, aqi: '미국 AQI ', kr: '에어코리아 ',
     grades: ['최고', '좋음', '양호', '보통', '나쁨', '상당히 나쁨', '매우 나쁨', '최악'], krg: ['좋음', '보통', '나쁨', '매우 나쁨'],
-    yes: '좋아요', until: '%s까지 좋아요', short: '짧게만', from: '%s부터 좋아요', fromT: '내일 %s부터 좋아요', no: '지금은 안 돼요', noDay: '오늘은 안 돼요', least: '그나마 %s', leastT: '그나마 내일 %s', leastN: '지금이 그나마 나아요',
+    yes: '좋아요', until: '%s까지 좋아요', short: '짧게만', min: '%s분만', open: '활짝 열면 %s분이면 돼요', dry: '보통 집 안보다 밖이 건조해서 습기가 빠져요', from: '%s부터 좋아요', fromT: '내일 %s부터 좋아요', no: '지금은 안 돼요', noDay: '오늘은 안 돼요', least: '그나마 %s', leastT: '그나마 내일 %s', leastN: '지금이 그나마 나아요',
     act: { window: '창문 열기', run: '밖에서 운동', kids: '아이랑 외출', laundry: '빨래 널기', walk: '산책', dog: '강아지 산책', bike: '자전거', car: '세차' },
     wx: ['맑음', '흐림', '안개', '이슬비', '비', '눈', '소나기', '뇌우'], now: '지금 %s', at: '%s부터', feels: '체감 %s', temp: '기온 %s', model: '모델 추정', limited: '이 나라는 현지 규정에 따라 예보나 날씨를 보여 주지 않아요.',
     station: '측정소', near: '가까운 측정소로 보정한 모델', mod: '모델 값', km: ' km', reading: '%s 측정', src: '자료', more: '칸을 누르면 시간별로 보여요.', share: '공유', copied: '주소를 복사했어요', hour: function (h, m) { return m ? pad(h) + ':' + pad(m) : h + '시'; }
@@ -18,7 +18,7 @@
     title: 'Is now a good time?', city: 'City', home: '', world: '', load: 'Loading', none: 'There is no reading for this city right now.', err: 'The data did not load. Please try again in a moment.',
     x: function (v) { return v + '×'; }, of: function (v) { return v + '× the WHO 24-hour guideline'; }, aqi: 'US AQI ', kr: 'AirKorea ',
     grades: ['Excellent', 'Good', 'Okay', 'Fair', 'Poor', 'Bad', 'Very bad', 'Worst'], krg: ['Good', 'Moderate', 'Unhealthy', 'Very unhealthy'],
-    yes: 'Good now', until: 'Good until %s', short: 'Keep it short', from: 'Good from %s', fromT: 'Good from %s tomorrow', no: 'Not now', noDay: 'Not today', least: 'Least bad at %s', leastT: 'Least bad at %s tomorrow', leastN: 'Least bad right now',
+    yes: 'Good now', until: 'Good until %s', short: 'Keep it short', min: 'Only %s min', open: 'Wide open, %s minutes is enough', dry: 'Drier outside than in most homes, so damp goes out', from: 'Good from %s', fromT: 'Good from %s tomorrow', no: 'Not now', noDay: 'Not today', least: 'Least bad at %s', leastT: 'Least bad at %s tomorrow', leastN: 'Least bad right now',
     act: { window: 'Open windows', run: 'Outdoor workout', kids: 'Out with kids', laundry: 'Hang laundry', walk: 'Take a walk', dog: 'Walk the dog', bike: 'Bike ride', car: 'Wash the car' },
     wx: ['Clear', 'Cloudy', 'Fog', 'Drizzle', 'Rain', 'Snow', 'Showers', 'Thunderstorm'], now: '%s now', at: 'from %s', feels: 'feels %s', temp: 'Temperature %s', model: 'model estimate', limited: 'Local rules leave forecasts or weather off for this country.',
     station: 'station', near: 'model fitted to a nearby station', mod: 'model value', km: ' km', reading: 'read %s', src: 'Data', more: 'Tap a tile for its day, hour by hour.', share: 'Share', copied: 'Link copied', hour: function (h, m) { return pad(h) + ':' + pad(m); }
@@ -78,7 +78,7 @@
     var h0 = m && m.pm25 ? { a: m.pm25[Math.max(0, Math.round((hourNow - Date.parse(m.t0)) / H))], b: (m.pm10 || [])[Math.max(0, Math.round((hourNow - Date.parse(m.t0)) / H))] } : null, age = (now - o.at) / H;
     if (o.src === 'station' && age > 3) { if (a.fit_ok !== false && o.fit && h0 && h0.a != null) { o.src = 'fit'; o.pm25 = h0.a; o.pm10 = h0.b; o.at = hourNow; } else o.age = age; }
     else if (o.src !== 'station' && h0 && h0.a != null) { o.pm25 = h0.a; o.pm10 = h0.b; o.at = hourNow; }
-    if (x) { var wh = []; if (x.hours && x.hours.p) for (var j = 0; j < x.hours.p.length; j++) wh.push({ t: Date.parse(x.hours.t0) + j * H, p: +x.hours.p[j] }); o.wx = { f: x.feels != null ? x.feels : x.temp, t: x.temp, max: x.tmax, code: x.wmo, src: x.src, hours: wh, days: x.days || [] }; }
+    if (x) { var wh = []; if (x.hours && x.hours.p) for (var j = 0; j < x.hours.p.length; j++) wh.push({ t: Date.parse(x.hours.t0) + j * H, p: +x.hours.p[j] }); o.wx = { hum: x.hum, f: x.feels != null ? x.feels : x.temp, t: x.temp, max: x.tmax, code: x.wmo, src: x.src, hours: wh, days: x.days || [] }; }
     o.ratio = ratio(o.pm25, o.pm10); o.g = grade(o.ratio);
     return o;
   }
@@ -124,6 +124,10 @@
       all: v0 !== YES && turn < 0 && heat === YES && (sure || (by !== 'air' && !!w)) && n >= 12 && !later,
       slots: heat === YES && (sure || (id === 'laundry' && a0 === YES && w)) ? hs.map(function (h, i) { return { t: t0 + i * H, v: h[0] }; }) : [] };
   }
+  /** how long the windows stay wide open: by the temperature outside (Germany's environment ministry: 5-10 min in winter, 20-30 in summer); in poor air at most 10 */
+  function mins(a, v) { var t = a.wx && a.wx.t; if (t == null || t > 22) return null; var m = t <= 5 ? 5 : t <= 14 ? 10 : 15; return v === SHORT ? Math.min(m, 10) : m; }
+  /** clearly drier outside than a room at 21 °C and 50 %: airing takes damp out */
+  function drier(a) { var t = a.wx && a.wx.t, h = a.wx && a.wx.hum; return t != null && h != null && t <= 18 && 216.7 * (h / 100 * 6.112 * Math.exp(17.62 * t / (243.12 + t))) / (273.15 + t) <= 7; }
   /** What is allowed for a short while now is told as that; a better hour takes its place only when it is within six hours, or [all]. */
   function phrase(s, a, now, all) {
     var today = wall(now, a.tz).d, near = function (t) { return t != null && (all || s.v !== SHORT || t - now <= 6 * H); };
@@ -132,7 +136,8 @@
     if (s.v === YES) return s.turn && !tom(s.turn) ? f(S.until, hr(s.turn)) : S.yes;
     if (near(s.turn)) return f(tom(s.turn) ? S.fromT : S.from, hr(s.turn));
     if (near(s.least)) return s.least <= now ? S.leastN : f(tom(s.least) ? S.leastT : S.least, hr(s.least));
-    return s.v === SHORT ? S.short : s.all ? S.noDay : S.no;
+    var m = s.v === SHORT && s.id === 'window' ? mins(a, SHORT) : null;
+    return m ? f(S.min, m) : s.v === SHORT ? S.short : s.all ? S.noDay : S.no;
   }
   window.NFrules = { read: read, say: say, phrase: phrase, C: C, S: S };
 
@@ -169,10 +174,10 @@
     if (!ko) return l.map(opt).join('');
     return '<optgroup label="' + S.home + '">' + l.filter(function (c) { return c[2] === 'KR'; }).map(opt).join('') + '</optgroup><optgroup label="' + S.world + '">' + l.filter(function (c) { return c[2] !== 'KR'; }).map(opt).join('') + '</optgroup>';
   }
-  var city = pick(), open = null, last = null;
+  var city = pick(), open = 'window', last = null;
   box.innerHTML = '<div class="owt"><label><span style="position:absolute;clip:rect(0 0 0 0)">' + S.city + '</span><select id="owsel">' + options(city) + '</select></label><button id="owshare" type="button">' + S.share + '</button></div><div class="owc" id="owout"><div class="owb"><p class="own">' + S.load + '</p></div></div>';
   var out = document.getElementById('owout');
-  document.getElementById('owsel').addEventListener('change', function (e) { city = e.target.value; open = null; store(city); load(); });
+  document.getElementById('owsel').addEventListener('change', function (e) { city = e.target.value; open = 'window'; store(city); load(); });
   out.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; open = open === b.dataset.id ? null : b.dataset.id; draw(); var n = out.querySelector('button[data-id="' + b.dataset.id + '"]'); if (n) n.focus({ preventScroll: true }); });
   document.getElementById('owshare').addEventListener('click', function (e) {
     var b = e.currentTarget, url = location.origin + location.pathname + '?city=' + city, a = last && last.rec ? read(last.rec, Date.now()) : null;
@@ -205,6 +210,7 @@
     if (o) {
       h += '<div class="owd"><b>' + S.act[o.id] + ' · ' + esc(phrase(o, a, now)) + '</b>';
       if (o.slots.length > 1) h += '<div class="ows">' + o.slots.map(function (s, i) { return '<u style="--k:' + DEEP[s.v] + (o.least != null && s.t !== o.least ? ';--o:.45' : '') + (s.t === o.least ? ';--r:inset 0 0 0 2px var(--fg)' : '') + '">' + (i % 3 === 0 ? pad(wall(s.t, a.tz).h) : '&nbsp;') + '</u>'; }).join('') + '</div>';
+      var mm = o.id === 'window' && o.v !== NO ? mins(a, o.v) : null; if (mm) h += '<p style="color:var(--fg);font-weight:800;font-size:1rem;margin:12px 0 0">' + esc(f(S.open, mm)) + '</p>' + (drier(a) ? '<p style="margin:2px 0 0;font-size:.92rem">' + esc(S.dry) + '</p>' : '');
       var why = [], src = a.wx ? { KMA: ko ? '기상청' : 'KMA', JMA: ko ? '일본 기상청' : 'JMA' }[a.wx.src] || a.wx.src : '';
       var later = phrase(o, a, now, true); if (later !== phrase(o, a, now)) why.push(later);
       if (o.id !== 'car') why.push(S.of(one(a.ratio)) + ' (' + S.grades[a.g] + ')');
