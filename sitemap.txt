@@ -34,6 +34,7 @@ https://ditailgptwork.github.io/pt-br/guides/kid-screen-lock/
 https://ditailgptwork.github.io/es/guides/kid-screen-lock/
 https://ditailgptwork.github.io/guides/hands-free-scrolling/
 https://ditailgptwork.github.io/ko/guides/hands-free-scrolling/
+https://ditailgptwork.github.io/ko/guides/course-registration/
 https://ditailgptwork.github.io/guides/server-time/
 https://ditailgptwork.github.io/ko/guides/server-time/
 https://ditailgptwork.github.io/ja/guides/server-time/
