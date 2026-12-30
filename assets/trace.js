@@ -3,7 +3,7 @@
 var host=document.getElementById('tr'); if(!host) return;
 var L=JSON.parse(host.getAttribute('data-t'));
 var css='#tr{background:var(--card);border-radius:24px;padding:26px 18px;text-align:center;margin:18px 0}#tr.over{outline:3px dashed #2f4fee}'+
-'#tr .b,#trx .b{font:700 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;border:0;border-radius:999px;min-height:56px;padding:12px 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:6px;text-align:center}'+
+'#tr .b,#trx .b{box-sizing:border-box;font:700 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;border:0;border-radius:999px;min-height:56px;padding:12px 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:6px;text-align:center}'+
 '#tr .y{background:#ffd23f;color:#10207a}#tr .w{background:var(--bg);color:var(--fg);border:1px solid var(--line)}#tr input{position:absolute;width:1px;height:1px;opacity:0}#tr .s{color:var(--mut);font-size:.92rem;margin:.6em 0 0}'+
 '#trx{position:fixed;inset:0;z-index:2147483000;background:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;color:#10207a}'+
 '#trx .wr{position:absolute;left:50%;top:50%;transform-origin:0 0;pointer-events:none}#trx .wr>*{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}#trx .wr canvas,#trx .wr svg{display:none}#trx.line .wr canvas{display:block}#trx.line .wr img{visibility:hidden}#trx.grid .wr svg{display:block}'+
@@ -48,14 +48,16 @@ function lines(c){ var w=innerWidth,h=innerHeight,q=devicePixelRatio||1; c.width
 /* 그림에 붙어 같이 움직이는 격자 */
 function rules(){ var n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),q=document.createElementNS(n,'path'),w=nat.w,h=nat.h,s=Math.min(w,h)/6,d='',i; for(i=w/2%s;i<=w+.5;i+=s) d+='M'+i+' 0V'+h; for(i=h/2%s;i<=h+.5;i+=s) d+='M0 '+i+'H'+w; v.setAttribute('viewBox','0 0 '+w+' '+h); v.setAttribute('preserveAspectRatio','none'); q.setAttribute('d',d); q.setAttribute('stroke','rgba(242,80,59,.6)'); q.setAttribute('stroke-width','1.2'); q.setAttribute('fill','none'); q.setAttribute('vector-effect','non-scaling-stroke'); v.appendChild(q); return v; }
 /* 사진 → 선 그림: 빨강·초록·파랑마다 둘레보다 어두운 곳만 남기고 잔풀 같은 부스러기는 지운다. 이 기기 안에서만 계산한다 */
-function draw(){ try{ var m=Math.max(nat.w,nat.h),k=m/Math.min(1700,Math.max(1200,m)),w=Math.round(nat.w/k),h=Math.round(nat.h/k),c=el('canvas'),n=w*h; c.width=w; c.height=h; var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); var D=x.getImageData(0,0,w,h),p=D.data,v=new Uint8Array(n).fill(255),R=Math.max(3,Math.round(Math.max(w,h)/170)),g=new Int32Array(n),t=new Int32Array(n),f=new Int32Array(n),s=new Int32Array(n),i,j,z,q;
-  for(z=0;z<3;z++){ for(i=0,j=z;i<n;i++,j+=4) g[i]=p[j]; blur(g,t,f,w,h,1); blur(g,t,s,w,h,R); blur(s,t,s,w,h,R); for(i=0;i<n;i++){ q=255-Math.max(0,Math.min(255,(246-((f[i]+20)*255/(s[i]+20)|0))*6)); if(q<v[i]) v[i]=q; } }
-  sweep(v,w,h,Math.max(w,h)*Math.max(w,h)/6900|0,t,g); for(i=0,j=0;i<n;i++,j+=4){ p[j]=p[j+1]=p[j+2]=v[i]; p[j+3]=255; } x.putImageData(D,0,0); return c; }catch(e){ return null; } }
-function blur(a,t,o,w,h,r){ var n=2*r+1,x,y,i,s,q; for(y=0;y<h;y++){ q=y*w; s=a[q]*(r+1); for(i=1;i<=r;i++) s+=a[q+Math.min(i,w-1)]; for(x=0;x<w;x++){ t[q+x]=s/n|0; s+=a[q+Math.min(x+r+1,w-1)]-a[q+Math.max(x-r,0)]; } } for(x=0;x<w;x++){ s=t[x]*(r+1); for(i=1;i<=r;i++) s+=t[Math.min(i,h-1)*w+x]; for(y=0;y<h;y++){ o[y*w+x]=s/n|0; s+=t[Math.min(y+r+1,h-1)*w+x]-t[Math.max(y-r,0)*w+x]; } } }
-/* 이어진 덩어리의 넓이를 재서 작은 것과 그 둘레의 옅은 자국을 지운다 */
-function sweep(v,w,h,least,id,st){ id.fill(0); var n=w*h,next=0,dust=[0],i,p,q,x,y,xx,yy,top,size; for(i=0;i<n;i++) if(!id[i]&&v[i]<170){ next++; top=0; size=0; st[top++]=i; id[i]=next; while(top){ p=st[--top]; size++; x=p%w; y=p/w|0; for(yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++) for(xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){ q=yy*w+xx; if(!id[q]&&v[q]<170){ id[q]=next; st[top++]=q; } } } dust[next]=size<least?1:0; }
-  function kept(q){ return id[q]&&!dust[id[q]]; }
-  for(i=0;i<n;i++) if(id[i]&&dust[id[i]]){ x=i%w; y=i/w|0; v[i]=255; for(yy=Math.max(0,y-3);yy<=Math.min(h-1,y+3);yy++) for(xx=Math.max(0,x-3);xx<=Math.min(w-1,x+3);xx++){ q=yy*w+xx; if(v[q]===255||id[q]) continue; if(xx>0&&kept(q-1)||xx<w-1&&kept(q+1)||yy>0&&kept(q-w)||yy<h-1&&kept(q+w)) continue; v[q]=255; } } }
+function draw(){ try{ var m=Math.max(nat.w,nat.h),k=m/Math.min(1700,Math.max(1200,m)),w=Math.round(nat.w/k),h=Math.round(nat.h/k),c=el('canvas'); c.width=w; c.height=h; var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); var D=x.getImageData(0,0,w,h); D.data.set(core(D.data,w,h,3)); x.putImageData(D,0,0); return c; }catch(e){ return null; } }
+function core(p,w,h,lv){
+  var A=[[4,100,1100,10,10,228],[3,120,2200,9,9,228],[2,150,4200,8,8,228],[1,170,8000,7,7,228],[1,200,40000,6,7,215]][lv-1],n=w*h,M=Math.max(w,h),R=Math.max(3,M/A[1]|0),v=new Uint8Array(n).fill(255),g=new Int32Array(n),t=new Int32Array(n),f=new Int32Array(n),s=new Int32Array(n),i,j,z,q,top=255-A[4];
+  for(z=0;z<3;z++){ for(i=0,j=z;i<n;i++,j+=4) g[i]=p[j]; blur(g,t,f,A[0]); if(A[0]>1) blur(f,t,f,A[0]); blur(g,t,s,R); blur(s,t,s,R); for(i=0;i<n;i++){ q=255-Math.max(0,Math.min(255,(top-((f[i]+20)*255/(s[i]+20)|0))*A[3])); if(q<v[i]) v[i]=q; } }
+  sweep(M*M/A[2]|0,A[5],t,g); var o=new Uint8ClampedArray(n*4); for(i=0,j=0;i<n;i++,j+=4){ o[j]=o[j+1]=o[j+2]=v[i]; o[j+3]=255; } return o;
+  function blur(a,t,o,r){ var m=2*r+1,x,y,i,s,q; for(y=0;y<h;y++){ q=y*w; s=a[q]*(r+1); for(i=1;i<=r;i++) s+=a[q+Math.min(i,w-1)]; for(x=0;x<w;x++){ t[q+x]=s/m|0; s+=a[q+Math.min(x+r+1,w-1)]-a[q+Math.max(x-r,0)]; } } for(x=0;x<w;x++){ s=t[x]*(r+1); for(i=1;i<=r;i++) s+=t[Math.min(i,h-1)*w+x]; for(y=0;y<h;y++){ o[y*w+x]=s/m|0; s+=t[Math.min(y+r+1,h-1)*w+x]-t[Math.max(y-r,0)*w+x]; } } }
+  /* 이어진 덩어리의 넓이를 재서 작은 것을 지우고, 남은 선에 붙은 가장자리만 남긴다 */
+  function sweep(least,T,id,st){ var next=0,keep=[false],i,p,q,x,y,xx,yy,top,size; id.fill(0); for(i=0;i<n;i++) if(!id[i]&&v[i]<T){ next++; top=0; size=0; st[top++]=i; id[i]=next; while(top){ p=st[--top]; size++; x=p%w; y=p/w|0; for(yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++) for(xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){ q=yy*w+xx; if(!id[q]&&v[q]<T){ id[q]=next; st[top++]=q; } } } keep[next]=size>=least; }
+    for(i=0;i<n;i++) if(v[i]<255&&!keep[id[i]]){ if(!id[i]){ x=i%w; y=i/w|0; if(x>0&&keep[id[i-1]]||x<w-1&&keep[id[i+1]]||y>0&&keep[id[i-w]]||y<h-1&&keep[id[i+w]]||x>1&&keep[id[i-2]]||x<w-2&&keep[id[i+2]]||y>1&&keep[id[i-2*w]]||y<h-2&&keep[id[i+2*w]]) continue; } v[i]=255; } }
+}
 function hand(b){
   var f=new Map(),o=null,tw=0;
   function read(){ var a=Array.from(f.values()).slice(0,2),n=a.length; if(!n) return null; var r={n:n,x:a.reduce(function(s,p){return s+p[0]},0)/n,y:a.reduce(function(s,p){return s+p[1]},0)/n}; if(n===2){ var dx=a[1][0]-a[0][0],dy=a[1][1]-a[0][1]; r.d=Math.hypot(dx,dy); r.a=Math.atan2(dy,dx)*180/Math.PI; } return r; }
@@ -86,4 +88,6 @@ addEventListener('resize',function(){ if(box&&!wr&&box.classList.contains('grid'
 ['dragover','dragleave','drop'].forEach(function(n){ host.addEventListener(n,function(e){ e.preventDefault(); host.classList.toggle('over',n==='dragover'); if(n==='drop') take(e.dataTransfer.files[0]); }); });
 addEventListener('paste',function(e){ var i=[].slice.call((e.clipboardData||{}).items||[]).filter(function(x){ return /^image\//.test(x.type); })[0]; if(i) take(i.getAsFile()); });
 window.__trace={P:function(){return P},ice:function(){return ice},open:open};
+/* 「사진 → 선 그림」 쪽에서 넘어온 그림. 읽자마자 지운다 */
+try{ var given=sessionStorage.getItem('tr-img'); if(given){ sessionStorage.removeItem('tr-img'); if(/^data:image\/png/.test(given)) open(given); } }catch(e){}
 })();
