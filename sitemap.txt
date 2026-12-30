@@ -1,5 +1,11 @@
 https://ditailgptwork.github.io/
 https://ditailgptwork.github.io/ko/
+https://ditailgptwork.github.io/guides/auto-scroll-shorts/
+https://ditailgptwork.github.io/ko/guides/auto-scroll-shorts/
+https://ditailgptwork.github.io/ja/guides/auto-scroll-shorts/
+https://ditailgptwork.github.io/es/guides/auto-scroll-shorts/
+https://ditailgptwork.github.io/pt-br/guides/auto-scroll-shorts/
+https://ditailgptwork.github.io/de/guides/auto-scroll-shorts/
 https://ditailgptwork.github.io/solar-hours/
 https://ditailgptwork.github.io/nl/solar-hours/
 https://ditailgptwork.github.io/de/solar-hours/
