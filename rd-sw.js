@@ -1,5 +1,5 @@
 /* 브라우저 뷰어(/txt-reader/)를 인터넷 없이도 연다. 쪽은 새 것을 먼저 받고, 못 받으면 저장해 둔 것을 쓴다 */
-var C = "rd-3", CORE = ["/assets/rd/reader.js?v=3", "/assets/rd/w.js?v=1", "/assets/rd/hero.webp"];
+var C = "rd-4", CORE = ["/assets/rd/reader.js?v=4", "/assets/rd/w.js?v=1", "/assets/rd/hero.webp"];
 self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.addAll(CORE) })) });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf("rd-") === 0 && x !== C }).map(function (x) { return caches.delete(x) })) }).then(function () { return self.clients.claim() })) });
 self.addEventListener("fetch", function (e) {
