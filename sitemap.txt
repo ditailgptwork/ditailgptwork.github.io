@@ -1,5 +1,17 @@
 https://ditailgptwork.github.io/
 https://ditailgptwork.github.io/ko/
+https://ditailgptwork.github.io/exam-countdown/
+https://ditailgptwork.github.io/ko/exam-countdown/
+https://ditailgptwork.github.io/ja/exam-countdown/
+https://ditailgptwork.github.io/zh-tw/exam-countdown/
+https://ditailgptwork.github.io/tr/exam-countdown/
+https://ditailgptwork.github.io/id/exam-countdown/
+https://ditailgptwork.github.io/vi/exam-countdown/
+https://ditailgptwork.github.io/pl/exam-countdown/
+https://ditailgptwork.github.io/ru/exam-countdown/
+https://ditailgptwork.github.io/fr/exam-countdown/
+https://ditailgptwork.github.io/it/exam-countdown/
+https://ditailgptwork.github.io/th/exam-countdown/
 https://ditailgptwork.github.io/guides/auto-scroll-shorts/
 https://ditailgptwork.github.io/ko/guides/auto-scroll-shorts/
 https://ditailgptwork.github.io/ja/guides/auto-scroll-shorts/
