@@ -1,0 +1,50 @@
+{
+ "id": "/zh-tw/txt-reader/",
+ "name": "TXT EPUB 閱讀器",
+ "short_name": "TXT EPUB 閱讀器",
+ "start_url": "/zh-tw/txt-reader/?app=1",
+ "scope": "/zh-tw/txt-reader/",
+ "display": "standalone",
+ "background_color": "#f3e6cb",
+ "theme_color": "#f7f4ee",
+ "lang": "zh-TW",
+ "icons": [
+  {
+   "src": "/assets/rd/i192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/rd/i512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/rd/i512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "/zh-tw/txt-reader/?app=1",
+   "accept": {
+    "text/plain": [
+     ".txt"
+    ],
+    "application/epub+zip": [
+     ".epub"
+    ],
+    "application/x-fictionbook+xml": [
+     ".fb2"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "/txt-reader/",
+ "name": "TXT & EPUB Reader",
+ "short_name": "TXT & EPUB Reader",
+ "start_url": "/txt-reader/?app=1",
+ "scope": "/txt-reader/",
+ "display": "standalone",
+ "background_color": "#f3e6cb",
+ "theme_color": "#f7f4ee",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "/assets/rd/i192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/rd/i512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/rd/i512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "/txt-reader/?app=1",
+   "accept": {
+    "text/plain": [
+     ".txt"
+    ],
+    "application/epub+zip": [
+     ".epub"
+    ],
+    "application/x-fictionbook+xml": [
+     ".fb2"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}
