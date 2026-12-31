@@ -346,14 +346,22 @@
     else if (d[1] === 12 || d[1] <= 4) { var st = y.st.slice().sort()[y.st.length >> 1].split('-').map(Number); if (d[1] === 12 || Date.UTC(d[0], d[1] - 1, d[2]) < Date.UTC(d[0], st[0] - 1, st[1])) t = S.polStart(st[0], st[1]); }
     return t ? '<p class="owp"><i></i><span>' + esc(t) + ' · <a href="' + S.polPage[0] + '">' + S.polPage[1] + '</a></span></p>' : '';
   }
-  /** The largest chance of rain in the hours that matter, as the app's umbrella has it: the rest of today, after 18 h tomorrow from 6 to 21 h. */
-  function chance(a, now) {
-    var n = wall(now, a.tz), tom = n.h >= 18, d = a.wx.days.filter(function (x) { return tom ? x.d > n.d : x.d >= n.d; })[0]; if (!d) return null;
-    var word = S.wx[wxIndex(d.wmo) === 5 ? 5 : 4] + ' '; if (d.pop == null) return d.rain_mm == null ? null : word + (d.rain_mm < 0.05 ? '0' : one(d.rain_mm)) + ' mm';
-    var hs = a.wx.hours.filter(function (h) { if (h.t + H <= now) return false; var w = wall(h.t, a.tz); return w.d === d.d && (!tom || (w.h >= 6 && w.h < 21)); });
-    var last = hs.length ? wall(hs[hs.length - 1].t, a.tz).h : -1, all = last === (tom ? 20 : 23) && (tom ? wall(hs[0].t, a.tz).h === 6 : hs[0].t <= now) && hs.every(function (h) { return h.c != null; });
-    var m = all ? Math.max.apply(null, hs.map(function (h) { return h.c; })) : null;
-    return word + (m == null || Math.floor(m / 10) === Math.floor(d.pop / 10) ? Math.round(d.pop) : m) + '%';
+  /** No hour ahead is forecast wet, yet how likely is rain? What keeps the washing in or ends it ("Rain 60% · 14:00-16:00"), or the chance while it
+      would hang outside: from now, or from the hour it may go out, to the end of that day. The same rule as the app's Can.odds. */
+  function odds(o, a, now) {
+    var hs = a.wx.hours.filter(function (h) { return h.t + H > now; }), hr = function (t) { var w = wall(t, a.tz); return S.hour(w.h, w.m); };
+    function line(c, t) {
+      var d = a.wx.days.filter(function (x) { return x.d === wall(t, a.tz).d; })[0], word = S.wx[wxIndex(d ? d.wmo : a.wx.code) === 5 ? 5 : 4] + ' ';
+      if (c == null) return !d ? null : d.pop != null ? word + Math.round(d.pop) + '%' : d.rain_mm != null ? word + (d.rain_mm < 0.05 ? '0' : one(d.rain_mm)) + ' mm' : null;
+      return word + (d && d.pop != null && Math.floor(d.pop / 10) === Math.floor(c / 10) ? Math.round(d.pop) : c) + '%';
+    }
+    if (o.by === 'wet' || o.turnBy === 'wet') {
+      var run = []; hs.some(function (h) { if (h.c >= 50) run.push(h); else return run.length > 0; return false; });
+      return run.length ? line(Math.max.apply(null, run.map(function (h) { return h.c; })), run[0].t) + ' · ' + hr(run[0].t) + (ko || ja ? '~' : '–') + hr(run[run.length - 1].t + H) : null;
+    }
+    var from = o.v === YES ? now : o.turn; if (!from) return null;
+    var day = wall(from, a.tz).d, out = hs.filter(function (h) { return h.t + H > from && wall(h.t, a.tz).d === day; });
+    return line(out.length >= 3 && out.every(function (h) { return h.c != null; }) ? Math.max.apply(null, out.map(function (h) { return h.c; })) : null, from);
   }
   /** What an answer rests on: the better hour further off, the pollen, the air, the rain. */
   function reasons(o, a, now, main) {
@@ -366,7 +374,7 @@
       if (o.by === 'temp') { var cold = o.id === 'laundry' || o.id === 'car'; why.push(f(cold ? S.temp : S.feels, Math.round(cold ? a.wx.t : a.wx.f) + '°C')); }
       var nx = a.wx.hours.filter(function (t) { return t.t > now && t.t < now + 24 * H && t.p > 0; })[0];
       if (wetCode(a.wx.code)) why.push(f(S.now, S.wx[wxIndex(a.wx.code)]) + ' (' + src + ')'); else if (nx) { var w = wall(nx.t, a.tz); why.push(S.wx[nx.p === 2 ? 5 : 4] + ' ' + f(S.at, S.hour(w.h, w.m)) + ' (' + src + ')'); }
-      else if (o.id === 'laundry') { var ch = chance(a, now); if (ch) why.push(ch + ' (' + src + ')'); }
+      else if (o.id === 'laundry') { var ch = odds(o, a, now); if (ch) why.push(ch + ' (' + src + ')'); }
     }
     if (o.turnBy === 'air' || o.least != null || (o.slots.length > 1 && o.id !== 'laundry')) why.push(S.model);
     return why.map(function (t, i) { return '<span class="owr">' + esc(t) + (i < why.length - 1 ? ' ·' : '') + '</span> '; }).join('');
