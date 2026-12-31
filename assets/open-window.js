@@ -86,6 +86,11 @@
     var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t)).forEach(function (q) { p[q.type] = q.value; });
     return { h: +p.hour, m: +p.minute, d: p.year + '-' + p.month + '-' + p.day };
   }
+  /** The chance of rain the source gives for the hour: in Japan that of the six hours it belongs to; null = none given. */
+  function chanceOf(x, j) {
+    var q = x.pop6, i = q && q.p ? Math.floor((Date.parse(x.hours.t0) + j * H - Date.parse(q.t0)) / (6 * H)) : -1, c = (x.hours.c || '')[j];
+    return i >= 0 && q.p[i] != null ? q.p[i] : c === 'A' ? 100 : c >= '0' && c <= '9' ? +c * 10 : null;
+  }
   /** One city's record, read as the app reads it. */
   function read(r, now) {
     var a = r.air, m = r.model, x = r.wx, lim = r.limits || [], hours = [];
@@ -96,7 +101,7 @@
     var h0 = m && m.pm25 ? { a: m.pm25[Math.max(0, Math.round((hourNow - Date.parse(m.t0)) / H))], b: (m.pm10 || [])[Math.max(0, Math.round((hourNow - Date.parse(m.t0)) / H))] } : null, age = (now - o.at) / H;
     if (o.src === 'station' && age > 3) { if (a.fit_ok !== false && o.fit && h0 && h0.a != null) { o.src = 'fit'; o.pm25 = h0.a; o.pm10 = h0.b; o.at = hourNow; } else o.age = age; }
     else if (o.src !== 'station' && h0 && h0.a != null) { o.pm25 = h0.a; o.pm10 = h0.b; o.at = hourNow; }
-    if (x) { var wh = []; if (x.hours && x.hours.p) for (var j = 0; j < x.hours.p.length; j++) wh.push({ t: Date.parse(x.hours.t0) + j * H, p: +x.hours.p[j] }); o.wx = { hum: x.hum, f: x.feels != null ? x.feels : x.temp, t: x.temp, max: x.tmax, code: x.wmo, src: x.src, hours: wh, days: x.days || [], h3: x.h3, pop6: x.pop6 }; }
+    if (x) { var wh = []; if (x.hours && x.hours.p) for (var j = 0; j < x.hours.p.length; j++) wh.push({ t: Date.parse(x.hours.t0) + j * H, p: +x.hours.p[j], c: chanceOf(x, j) }); o.wx = { hum: x.hum, f: x.feels != null ? x.feels : x.temp, t: x.temp, max: x.tmax, code: x.wmo, src: x.src, hours: wh, days: x.days || [], h3: x.h3, pop6: x.pop6 }; }
     o.pol = r.polcal || null; o.cc = r.cc;
     o.ratio = ratio(o.pm25, o.pm10); o.g = grade(o.ratio);
     return o;
@@ -133,13 +138,15 @@
     var sure = base > 0 && keys.filter(function (t) { return t >= t0; }).length >= 6 && (own || byAir(id, grade(base)) === a0);
     function airAt(k) { var r = k === 0 || !sure ? null : out[t0 + k * H]; if (r == null) return a0; if (!own && !(Math.abs(r - base) >= 0.2 && (r <= base * 0.75 || r >= base * 1.33))) return a0; return byAir(id, grade(r)); }
     function wet(t) { return !w ? false : t <= t0 ? wetCode(w.code) > 0 : w.hours.some(function (h) { return h.t < t + H && h.t + H > t && h.p > 0; }); }
+    // washing hangs for hours: an hour more likely wet than dry counts as wet
+    function risky(t) { return wet(t) || (!!w && w.hours.some(function (h) { return h.t < t + H && h.t + H > t && h.c >= 50; })); }
     var ice = !!w && w.t != null && w.t <= 0;
     function hourOf(k) { return wall(t0 + k * H, a.tz).h; }
     if (id === 'car') { var soon = wet(t0) || w.hours.some(function (h) { return h.t + H > now && h.p > 0; }) || w.days.slice(0, 2).some(function (d) { return (d.rain_mm || 0) >= 1 || (d.pop || 0) >= 60; }); return { id: id, v: soon || ice ? NO : YES, by: ice && !soon ? 'temp' : 'wet', all: soon, slots: [] }; }
     function at(k) {
       var t = t0 + k * H, v = airAt(k), by = 'air';
       function worse(x, b) { if (x > v) { v = x; by = b; } }
-      if (id === 'laundry') { if ([0, 1, 2, 3].some(function (i) { return wet(t + i * H); })) worse(NO, 'wet'); if (!light(Math.max(t, now), a.lat, a.lon) || !light(t + 2 * H, a.lat, a.lon)) worse(NO, 'dark'); if ((w && w.max != null && w.max <= 2) || (ice && (k === 0 || hourOf(k) < 11 || (hourOf(0) >= 11 && hourOf(k) > hourOf(0))))) worse(NO, 'temp'); }
+      if (id === 'laundry') { if ([0, 1, 2, 3].some(function (i) { return risky(t + i * H); })) worse(NO, 'wet'); if (!light(Math.max(t, now), a.lat, a.lon) || !light(t + 2 * H, a.lat, a.lon)) worse(NO, 'dark'); if ((w && w.max != null && w.max <= 2) || (ice && (k === 0 || hourOf(k) < 11 || (hourOf(0) >= 11 && hourOf(k) > hourOf(0))))) worse(NO, 'temp'); }
       else if (wet(t)) worse({ window: SHORT, kids: SHORT, walk: SHORT, dog: SHORT }[id] || NO, 'wet');
       worse(pv, 'pollen');
       return [v, by];
@@ -339,6 +346,15 @@
     else if (d[1] === 12 || d[1] <= 4) { var st = y.st.slice().sort()[y.st.length >> 1].split('-').map(Number); if (d[1] === 12 || Date.UTC(d[0], d[1] - 1, d[2]) < Date.UTC(d[0], st[0] - 1, st[1])) t = S.polStart(st[0], st[1]); }
     return t ? '<p class="owp"><i></i><span>' + esc(t) + ' · <a href="' + S.polPage[0] + '">' + S.polPage[1] + '</a></span></p>' : '';
   }
+  /** The largest chance of rain in the hours that matter, as the app's umbrella has it: the rest of today, after 18 h tomorrow from 6 to 21 h. */
+  function chance(a, now) {
+    var n = wall(now, a.tz), tom = n.h >= 18, d = a.wx.days.filter(function (x) { return tom ? x.d > n.d : x.d >= n.d; })[0]; if (!d) return null;
+    var word = S.wx[wxIndex(d.wmo) === 5 ? 5 : 4] + ' '; if (d.pop == null) return d.rain_mm == null ? null : word + (d.rain_mm < 0.05 ? '0' : one(d.rain_mm)) + ' mm';
+    var hs = a.wx.hours.filter(function (h) { if (h.t + H <= now) return false; var w = wall(h.t, a.tz); return w.d === d.d && (!tom || (w.h >= 6 && w.h < 21)); });
+    var last = hs.length ? wall(hs[hs.length - 1].t, a.tz).h : -1, all = last === (tom ? 20 : 23) && (tom ? wall(hs[0].t, a.tz).h === 6 : hs[0].t <= now) && hs.every(function (h) { return h.c != null; });
+    var m = all ? Math.max.apply(null, hs.map(function (h) { return h.c; })) : null;
+    return word + (m == null || Math.floor(m / 10) === Math.floor(d.pop / 10) ? Math.round(d.pop) : m) + '%';
+  }
   /** What an answer rests on: the better hour further off, the pollen, the air, the rain. */
   function reasons(o, a, now, main) {
     var why = [], src = a.wx ? { KMA: ko ? '기상청' : ja ? '韓国気象庁' : 'KMA', JMA: ko ? '일본 기상청' : ja ? '気象庁' : 'JMA' }[a.wx.src] || a.wx.src : '';
@@ -350,6 +366,7 @@
       if (o.by === 'temp') { var cold = o.id === 'laundry' || o.id === 'car'; why.push(f(cold ? S.temp : S.feels, Math.round(cold ? a.wx.t : a.wx.f) + '°C')); }
       var nx = a.wx.hours.filter(function (t) { return t.t > now && t.t < now + 24 * H && t.p > 0; })[0];
       if (wetCode(a.wx.code)) why.push(f(S.now, S.wx[wxIndex(a.wx.code)]) + ' (' + src + ')'); else if (nx) { var w = wall(nx.t, a.tz); why.push(S.wx[nx.p === 2 ? 5 : 4] + ' ' + f(S.at, S.hour(w.h, w.m)) + ' (' + src + ')'); }
+      else if (o.id === 'laundry') { var ch = chance(a, now); if (ch) why.push(ch + ' (' + src + ')'); }
     }
     if (o.turnBy === 'air' || o.least != null || (o.slots.length > 1 && o.id !== 'laundry')) why.push(S.model);
     return why.map(function (t, i) { return '<span class="owr">' + esc(t) + (i < why.length - 1 ? ' ·' : '') + '</span> '; }).join('');
