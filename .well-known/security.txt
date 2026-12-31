@@ -1,0 +1,5 @@
+Contact: https://github.com/ditailgptwork/ditailgptwork.github.io/security/advisories/new
+Contact: mailto:ditaillabs@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en, ko
+Canonical: https://ditailgptwork.github.io/.well-known/security.txt

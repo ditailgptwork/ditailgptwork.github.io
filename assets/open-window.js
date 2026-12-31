@@ -377,7 +377,7 @@
       else if (o.id === 'laundry') { var ch = odds(o, a, now); if (ch) why.push(ch + ' (' + src + ')'); }
     }
     if (o.turnBy === 'air' || o.least != null || (o.slots.length > 1 && o.id !== 'laundry')) why.push(S.model);
-    return why.map(function (t, i) { return '<span class="owr">' + esc(t) + (i < why.length - 1 ? ' ·' : '') + '</span> '; }).join('');
+    return why.map(function (t, i) { return '<span class="owr">' + esc(t) + (i < why.length - 1 ? '\u00a0·' : '') + '</span> '; }).join('');
   }
   /** The next hours in the answer's colours, and what helps with this one thing. */
   function more(o, a) {
