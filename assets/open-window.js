@@ -2,7 +2,8 @@
    No tracking, no location: the city comes from ?city=, the last choice on this device, or the time zone.
    v4j: about 4,300 places instead of 108. The first screen needs none of that: the list is a file of ours that is fetched when someone
    searches or opens a link to one of the others (the app shares such links).
-   v4k: Japanese; in Japan the forecast as the JMA prints it (three hours, six hours) and the cedar and cypress pollen counts. */
+   v4k: Japanese; in Japan the forecast as the JMA prints it (three hours, six hours) and the cedar and cypress pollen counts.
+   v4r: "keep it short" says how many minutes, with the public guide behind it (the app's HowLong.kt), or what helps in rain, snow and pollen. */
 (function () {
   var box = document.getElementById('ow');
   if (!box) return;
@@ -14,7 +15,7 @@
     title: 'ほかのことは？', air: '空気 ', dark: '日が出ている時間が足りません', city: '市区町村を探す', hint: '市区町村の名前', nil: '見つかりません。近くの大きな市の名前を入れると出ます。', load: '読み込み中です', none: '今、この場所の測定値はありません。', err: 'データを読み込めませんでした。少したってから開き直してください。',
     x: function (v) { return v + '倍'; }, of: function (v) { return 'WHO 24時間指針値の' + v + '倍'; }, aqi: '米国AQI ', kr: 'エアコリア ',
     grades: ['最高', '良い', 'まずまず', 'ふつう', '悪い', 'かなり悪い', '非常に悪い', '最悪'], krg: ['良い', 'ふつう', '悪い', '非常に悪い'],
-    yes: '大丈夫', until: '%sまで大丈夫', short: '短めに', min: '%s分だけ', open: '全開なら%s分で足ります', dry: '外はふつうの室内より乾いているので、湿気が抜けます', from: '%sから大丈夫', fromT: '明日%sから大丈夫', no: '今は控えて', noDay: '今日は控えて', least: 'ましなのは%s', leastT: 'ましなのは明日%s', leastN: '今ならまだまし',
+    yes: '大丈夫', until: '%sまで大丈夫', short: '短めに', min: '%s分だけ', rest: '%s分ごとに休む', umb: '傘があれば大丈夫', inn: '吹き込まなければ大丈夫', ice: '足元に注意', mask: 'マスクがあると楽', nar: '10cmだけ開ける', paw: '地面を%s秒さわって', unit: '%s分', by: '出典', open: '全開なら%s分で足ります', dry: '外はふつうの室内より乾いているので、湿気が抜けます', from: '%sから大丈夫', fromT: '明日%sから大丈夫', no: '今は控えて', noDay: '今日は控えて', least: 'ましなのは%s', leastT: 'ましなのは明日%s', leastN: '今ならまだまし',
     act: { laundry: '洗濯物の外干し', window: '窓を開ける', kids: '子どもと外出', walk: '散歩', run: '外で運動', bike: '自転車', dog: '犬の散歩', car: '洗車' },
     wx: ['晴れ', 'くもり', '霧', '霧雨', '雨', '雪', 'にわか雨', '雷雨'], now: '今%s', at: '%sから', feels: '体感%s', temp: '気温%s', model: 'モデル推定', limited: 'この国では、現地の規則により予報や天気を表示していません。', limJP: 'PM2.5の予測は表示していません。天気は気象庁の発表のままです。', polStart: function (m, d) { return 'スギ花粉の飛び始めは例年' + m + '月' + d + '日ごろ'; }, polPage: ['/ja/kafun/', '都市別の花粉カレンダー'],
     station: '測定局', near: '近くの測定局に合わせたモデル', mod: 'モデル値', km: ' km', reading: '%sの測定', src: 'データの出典', more: 'マスを押すと理由が出ます。', share: '共有', copied: 'アドレスをコピーしました', hour: function (h, m) { return m ? pad(h) + ':' + pad(m) : h + '時'; },
@@ -24,7 +25,7 @@
     title: '다른 것도 해도 될까?', air: '공기 ', dark: '해 떠 있는 시간이 모자라요', city: '동네나 도시 찾기', hint: '동네나 도시 이름', nil: '찾는 곳이 없어요. 가까운 시·군·구나 큰 도시 이름을 넣으면 나와요.', load: '불러오는 중이에요', none: '지금은 이곳의 측정값이 없어요.', err: '자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.',
     x: function (v) { return v + '배'; }, of: function (v) { return 'WHO 하루 권고치의 ' + v + '배'; }, aqi: '미국 AQI ', kr: '에어코리아 ',
     grades: ['최고', '좋음', '양호', '보통', '나쁨', '상당히 나쁨', '매우 나쁨', '최악'], krg: ['좋음', '보통', '나쁨', '매우 나쁨'],
-    yes: '좋아요', until: '%s까지 좋아요', short: '짧게만', min: '%s분만', open: '활짝 열면 %s분이면 돼요', dry: '보통 집 안보다 밖이 건조해서 습기가 빠져요', from: '%s부터 좋아요', fromT: '내일 %s부터 좋아요', no: '지금은 안 돼요', noDay: '오늘은 안 돼요', least: '그나마 %s', leastT: '그나마 내일 %s', leastN: '지금이 그나마 나아요',
+    yes: '좋아요', until: '%s까지 좋아요', short: '짧게만', min: '%s분만', rest: '%s분마다 쉬어요', umb: '우산 쓰면 돼요', inn: '안 들이치면 돼요', ice: '미끄럼만 조심해요', mask: '마스크 쓰면 나아요', nar: '10cm만 열어요', paw: '바닥 %s초 짚어 봐요', unit: '%s분', by: '출처', open: '활짝 열면 %s분이면 돼요', dry: '보통 집 안보다 밖이 건조해서 습기가 빠져요', from: '%s부터 좋아요', fromT: '내일 %s부터 좋아요', no: '지금은 안 돼요', noDay: '오늘은 안 돼요', least: '그나마 %s', leastT: '그나마 내일 %s', leastN: '지금이 그나마 나아요',
     act: { window: '창문 열기', run: '밖에서 운동', kids: '아이랑 외출', laundry: '빨래 널기', walk: '산책', dog: '강아지 산책', bike: '자전거', car: '세차' },
     wx: ['맑음', '흐림', '안개', '이슬비', '비', '눈', '소나기', '뇌우'], now: '지금 %s', at: '%s부터', feels: '체감 %s', temp: '기온 %s', model: '모델 추정', limited: '이 나라는 현지 규정에 따라 예보나 날씨를 보여 주지 않아요.', limJP: '공기 예측은 보여 주지 않아요. 날씨는 일본 기상청이 발표한 그대로예요.', polStart: function (m, d) { return '삼나무 꽃가루는 예년 ' + m + '월 ' + d + '일쯤 날리기 시작해요'; }, polPage: ['/ko/japan-pollen/', '일본 도시별 꽃가루 달력'],
     station: '측정소', near: '가까운 측정소로 보정한 모델', mod: '모델 값', km: ' km', reading: '%s 측정', src: '자료', more: '칸을 누르면 이유가 나와요.', share: '공유', copied: '주소를 복사했어요', hour: function (h, m) { return m ? pad(h) + ':' + pad(m) : h + '시'; },
@@ -34,7 +35,7 @@
     title: 'And everything else?', air: 'Air: ', dark: 'Not enough daylight ahead', city: 'Find a city or district', hint: 'City or district', nil: 'No match. A bigger city nearby should be on the list.', load: 'Loading', none: 'There is no reading for this place right now.', err: 'The data did not load. Please try again in a moment.',
     x: function (v) { return v + '×'; }, of: function (v) { return v + '× the WHO 24-hour guideline'; }, aqi: 'US AQI ', kr: 'AirKorea ',
     grades: ['Excellent', 'Good', 'Okay', 'Fair', 'Poor', 'Bad', 'Very bad', 'Worst'], krg: ['Good', 'Moderate', 'Unhealthy', 'Very unhealthy'],
-    yes: 'Good now', until: 'Good until %s', short: 'Keep it short', min: 'Only %s min', open: 'Wide open, %s minutes is enough', dry: 'Drier outside than in most homes, so damp goes out', from: 'Good from %s', fromT: 'Good from %s tomorrow', no: 'Not now', noDay: 'Not today', least: 'Least bad at %s', leastT: 'Least bad at %s tomorrow', leastN: 'Least bad right now',
+    yes: 'Good now', until: 'Good until %s', short: 'Keep it short', min: 'Only %s min', rest: 'Rest every %s min', umb: 'OK with an umbrella', inn: 'OK if it doesn’t blow in', ice: 'Mind the ice', mask: 'Better with a mask', nar: 'Open it just 10 cm', paw: 'Touch the ground for %s sec', unit: '%s min', by: 'Source', open: 'Wide open, %s minutes is enough', dry: 'Drier outside than in most homes, so damp goes out', from: 'Good from %s', fromT: 'Good from %s tomorrow', no: 'Not now', noDay: 'Not today', least: 'Least bad at %s', leastT: 'Least bad at %s tomorrow', leastN: 'Least bad right now',
     act: { window: 'Open windows', run: 'Outdoor workout', kids: 'Out with kids', laundry: 'Hang laundry', walk: 'Take a walk', dog: 'Walk the dog', bike: 'Bike ride', car: 'Wash the car' },
     wx: ['Clear', 'Cloudy', 'Fog', 'Drizzle', 'Rain', 'Snow', 'Showers', 'Thunderstorm'], now: '%s now', at: 'from %s', feels: 'feels %s', temp: 'Temperature %s', model: 'model estimate', limited: 'Local rules leave forecasts or weather off for this country.', limJP: 'No air forecast here. The weather is as the Japan Meteorological Agency issued it.', polStart: function (m, d) { return 'Cedar pollen usually starts around ' + ['January', 'February', 'March', 'April', 'May'][m - 1] + ' ' + d; }, polPage: ['/japan-pollen/', 'Pollen calendar by city'],
     station: 'station', near: 'model fitted to a nearby station', mod: 'model value', km: ' km', reading: 'read %s', src: 'Data', more: 'Tap a tile to see why.', share: 'Share', copied: 'Link copied', hour: function (h, m) { return pad(h) + ':' + pad(m); },
@@ -63,7 +64,7 @@
   function byAir(id, g) { var t = { window: [2, 6], walk: [3, 5], dog: [3, 6], laundry: [3, 3], car: [7, 7] }[id] || [2, 4]; return g <= t[0] ? YES : g <= t[1] ? SHORT : NO; }
   function awake(id, h) { var t = { window: [5, 23], kids: [7, 20], laundry: [0, 23] }[id] || [5, 22]; return h >= t[0] && h <= t[1]; } // no answer names an hour outside these
   function byTemp(id, t) {
-    var r = { window: [-99, -5, 33, 99], kids: [-15, -8, 32, 38], run: [-20, -12, 31, 36], bike: [-20, -12, 31, 36], walk: [-20, -12, 33, 39], dog: [-20, -12, 33, 39] }[id];
+    var r = { window: [-99, -5, 33, 99], kids: [-27, -10, 32, 38], run: [-27, -10, 31, 36], bike: [-27, -10, 31, 36], walk: [-27, -10, 33, 39], dog: [-20, 0, 29.4, 35] }[id];
     return t == null || !r ? YES : t <= r[0] || t >= r[3] ? NO : t <= r[1] || t >= r[2] ? SHORT : YES;
   }
   function wxIndex(c) { return c <= 1 ? 0 : c <= 3 ? 1 : c === 45 || c === 48 ? 2 : c >= 51 && c <= 57 ? 3 : c >= 61 && c <= 67 ? 4 : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 5 : c >= 80 && c <= 82 ? 6 : c >= 95 ? 7 : 1; }
@@ -156,6 +157,7 @@
     for (k = 0; k < n; k++) hs.push(at(k));
     var v0 = hs[0][0], by = hs[0][1], turn = -1;
     if (heat > v0) { v0 = heat; by = 'temp'; }
+    else if (heat === SHORT && v0 === SHORT && id !== 'window' && !(by === 'air' && id === 'dog' && a.g >= 6 && w.f > -6.7)) by = 'temp'; // two reasons at once: the shorter time speaks
     if (heat === YES) for (k = 1; k < n; k++) { var here = hs[k][0], next = hs[k + 1] ? hs[k + 1][0] : here; if (v0 === YES) { if (here !== YES && next !== YES) { if (id === 'window' || awake(id, hourOf(k))) turn = k; break; } } else if (here === YES && next === YES && awake(id, hourOf(k))) { turn = k; break; } }
     var least = null;
     if (v0 !== YES && turn < 0 && by === 'air' && heat === YES && sure && own && id !== 'laundry') { var d = decide(a); if (d && (v0 === SHORT ? id === 'window' && d.r <= a.ratio * 0.75 : id === 'window' || byAir(id, grade(d.r)) !== NO) && d.t >= t0) least = d.t; }
@@ -167,6 +169,55 @@
   }
   /** how long the windows stay wide open: by the temperature outside (Germany's environment ministry: 5-10 min in winter, 20-30 in summer); in poor air at most 10 */
   function mins(a, v) { var t = a.wx && a.wx.t; if (t == null || t > 22) return null; var m = t <= 5 ? 5 : t <= 14 ? 10 : 15; return v === SHORT ? Math.min(m, 10) : m; }
+  /** The minutes behind a "short": each from a public guide that names them for that kind of air, cold or heat (all read on 2027-01-01). */
+  var ORG = {
+    wa: ['Washington State Department of Health', '미국 워싱턴주 보건국', '米ワシントン州保健局', 'https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs//334-332.pdf'],
+    bay: ['Bay Area Air District, California', '미국 베이에어리어 대기질관리청', '米ベイエリア大気管理局', 'https://www.baaqmd.gov/~/media/files/communications-and-outreach/wildfire-materials/aq-levels-school-guidelines-pdf.pdf'],
+    tor: ['City of Toronto', '캐나다 토론토시', 'カナダ・トロント市', 'https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/staying-healthy-in-cold-weather/cold-weather-plans-for-groups-organizations/'],
+    fcps: ['Fairfax County Public Schools, Virginia', '미국 페어팩스 교육청', '米フェアファックス郡教育庁', 'https://content.govdelivery.com/attachments/VAEDUFCPS/2023/12/01/file_attachments/2702804/Cold%20Weather%20Safety%20seh-23%20(1).pdf'],
+    jspo: ['Japan Sport Association', '일본스포츠협회', '日本スポーツ協会', 'https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-3.pdf'],
+    vca: ['VCA Animal Hospitals', 'VCA 동물병원', 'VCA動物病院', 'https://vcahospitals.com/resources/lifestyle-dog/hazards-safety/winter-safety-tips'],
+    bva: ['British Veterinary Association', '영국수의사협회', '英国獣医師会', 'https://bva.co.uk/news-and-blog/news-article/if-in-doubt-don-t-go-out-dog-owners-urged-to-rethink-walks-during-hot-weather/'],
+    vet: ['GoodRx, checked by a vet', 'GoodRx(수의사 감수)', 'GoodRx（獣医師が確認）', 'https://www.goodrx.com/pet-health/dog/what-temperature-too-hot-for-dogs-to-walk'],
+    kr: ['Korea’s climate council and disease agency', '국가기후환경회의·질병관리본부', '韓国の国家気候環境会議・疾病管理本部', 'https://www.newsis.com/view/NISX20191111_0000826006'],
+    de: ['German environment ministry', '독일 환경부', 'ドイツ環境省', 'https://www.bundesumweltministerium.de/themen/gesundheit/innenraumluft/richtiges-lueften-und-heizen'],
+    uba: ['German Environment Agency', '독일 환경청', 'ドイツ環境庁', 'https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur'],
+    moe: ['Japan’s environment ministry, pollen manual 2022', '일본 환경성 꽃가루 안내서(2022)', '環境省 花粉症環境保健マニュアル2022', 'https://www.env.go.jp/content/900406385.pdf']
+  };
+  function span(x, y) { return x === y ? '' + x : x + (ko || ja ? '~' : '–') + y; }
+  /** degrees as the place itself counts them */
+  function deg(c, a) { return /^(US|PR|VI|GU|AS|MP|BS|BZ|KY|PW)$/.test(a.cc) ? Math.round(c * 9 / 5 + 32) + '°F' : Math.round(c) + '°C'; }
+  /** a dog's heat has no minutes anywhere; it has a test: a hand on the ground for five seconds */
+  function paw(o, a) { var w = a.wx, x = w ? w.f != null ? w.f : w.t : 0; return o.id === 'dog' && o.by === 'temp' && x > 15; }
+  /** [minutes, whose, the range it is given for, from, to, a rest every so many minutes?] or null where no guide names minutes */
+  function cap(o, a, v) {
+    var id = o.id, by = o.by, t = a.wx && a.wx.t, x = a.wx ? a.wx.f != null ? a.wx.f : a.wx.t : null;
+    if (id === 'window') {
+      if (by === 'wet' || by === 'pollen' || v === NO) return null;
+      var m = mins(a, v);
+      if (v === SHORT && by === 'air' && (m == null || m > 5)) return [10, 'kr', 'PM2.5 ' + span(36, 75) + ' µg/m³', 10, 10];
+      if (m == null) return v === SHORT ? [10, 'uba', '', 10, 20] : null;
+      return m <= 10 ? [m, 'de', '', 5, 10] : [m, 'uba', '', 10, 20];
+    }
+    if (v !== SHORT || id === 'laundry' || id === 'car') return null;
+    if (by === 'air') return id === 'dog' && a.g >= 6 ? [15, 'bay', 'US AQI ' + span(151, 200), 15, 15] : [60, 'wa', 'US AQI ' + span(101, 150), 60, 60];
+    if (by !== 'temp' || x == null || paw(o, a)) return null;
+    if (x > 15) return [20, 'jspo', span(deg(31, a), deg(35, a)), 10, 20, true];
+    if (id === 'dog') return x <= -6.7 ? [10, 'vca', '≤ ' + deg(-6.7, a), 5, 10] : [15, 'vet', '≤ ' + deg(0, a), 10, 15];
+    return id === 'kids' && x <= -20.5 ? [15, 'fcps', f(S.feels, '≤ ' + deg(-20.6, a)), 15, 15] : [30, 'tor', f(S.feels, '≤ ' + deg(-10, a)), 30, 30];
+  }
+  function brief(o, a) {
+    var c = cap(o, a, SHORT); if (c) return f(c[5] ? S.rest : S.min, c[0]);
+    if (paw(o, a)) return f(S.paw, 5);
+    if (o.by === 'wet') return o.id === 'window' ? S.inn : a.wx && wxIndex(a.wx.code) === 5 ? S.ice : S.umb;
+    return o.by === 'pollen' ? o.id === 'window' ? S.nar : S.mask : S.short;
+  }
+  /** "Source: City of Toronto · feels ≤ -10°C · 30 min", a link to the guide itself */
+  function source(o, a) {
+    var c = cap(o, a, o.v), g = c ? ORG[c[1]] : o.v !== SHORT ? null : o.by === 'pollen' ? ORG.moe : paw(o, a) ? ORG.bva : null; if (!g) return '';
+    var l = [ko ? g[1] : ja ? g[2] : g[0]]; if (c && c[2]) l.push(c[2]); if (c) l.push(f(S.unit, span(c[3], c[4])));
+    return '<p class="owf"><a href="' + esc(g[3]) + '" target="_blank" rel="noopener">' + S.by + ' · ' + esc(l.join(' · ')) + '</a></p>';
+  }
   /** clearly drier outside than a room at 21 °C and 50 %: airing takes damp out */
   function drier(a) { var t = a.wx && a.wx.t, h = a.wx && a.wx.hum; return t != null && h != null && t <= 18 && 216.7 * (h / 100 * 6.112 * Math.exp(17.62 * t / (243.12 + t))) / (273.15 + t) <= 7; }
   /** What is allowed for a short while now is told as that; a better hour takes its place only when it is within six hours, or [all]. */
@@ -177,10 +228,9 @@
     if (s.v === YES) return s.turn && !tom(s.turn) ? f(S.until, hr(s.turn)) : S.yes;
     if (near(s.turn)) return f(tom(s.turn) ? S.fromT : S.from, hr(s.turn));
     if (near(s.least)) return s.least <= now ? S.leastN : f(tom(s.least) ? S.leastT : S.least, hr(s.least));
-    var m = s.v === SHORT && s.id === 'window' ? mins(a, SHORT) : null;
-    return m ? f(S.min, m) : s.v === SHORT ? S.short : s.all ? S.noDay : S.no;
+    return s.v === SHORT ? brief(s, a) : s.all ? S.noDay : S.no;
   }
-  window.NFrules = { read: read, say: say, phrase: phrase, C: C, S: S, find: function (t) { return find(t); }, full: function (f) { return full(f); }, cedar: cedar };
+  window.NFrules = { read: read, say: say, phrase: phrase, cap: cap, brief: brief, source: source, C: C, S: S, find: function (t) { return find(t); }, full: function (f) { return full(f); }, cedar: cedar };
 
   // ---- the page
   var DEEP = ['#6FBDF0', '#FFC63D', '#FF8E7E'], TINT = ['#D6EEFF', '#FFEDB8', '#FFDAD4'];
@@ -193,7 +243,7 @@
     '.owg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;border-radius:20px;padding:10px;min-height:70px;color:#1B2430}.owg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.owg button[aria-expanded=true]{box-shadow:inset 0 0 0 2px #1B2430}' +
     '.owg i{flex:none;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center}.owg small{display:block;font-size:.8rem;color:#3A4654;line-height:1.3}.owg em{display:block;font-style:normal;font-weight:800;font-size:.96rem;line-height:1.3}' +
     '.owd{margin-top:10px;padding:14px;border-radius:18px;background:var(--bg)}.owd b{display:block;margin-bottom:8px}.ows{display:flex;gap:2px}.ows u{flex:1;text-decoration:none;font-size:.68rem;color:var(--mut);text-align:center;white-space:nowrap}.ows u:before{content:"";display:block;height:24px;border-radius:4px;background:var(--k);margin-bottom:4px;opacity:var(--o,1);box-shadow:var(--r,none)}' +
-    '.owd p.owe{font-size:.95rem;color:var(--fg);margin:12px 0 0}.owd p,.own{font-size:.84rem;color:var(--mut);margin:8px 0 0}.own{padding:0 6px}';
+    '.owd p.owe{font-size:.95rem;color:var(--fg);margin:12px 0 0}.owd p,.own{font-size:.84rem;color:var(--mut);margin:8px 0 0}.own{padding:0 6px}.owf a{display:inline-block;padding:6px 0;font-size:.84rem;overflow-wrap:anywhere}.owa>p.owf{padding-inline-end:0;margin-top:6px}.owa>p.owf a{color:#1B2430}' + (ja ? '.owg em,.owa>strong{word-break:auto-phrase}' : '');
   css.textContent += '.owt{display:flex;gap:8px;align-items:center}.owq{position:relative;flex:1 1 auto;min-width:0;max-width:380px}#owl{position:absolute;z-index:9;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;border-radius:16px;border:1px solid var(--line);background:var(--bg);box-shadow:0 12px 34px rgba(0,0,0,.18);max-height:min(60vh,430px);overflow:auto}#owl[hidden]{display:none}#owl li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 12px;margin:0;border-radius:11px;cursor:pointer;line-height:1.3}#owl li[aria-selected=true],#owl li[id]:hover{background:var(--card)}#owl b{font-weight:700;overflow-wrap:anywhere}#owl small{color:var(--mut);font-size:.82rem;text-align:end}#owl .nil{cursor:default;color:var(--mut);font-size:.9rem}#owshare{flex:none}#owshare{font:inherit;font-weight:700;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}';
   css.textContent += '.ow3{margin-top:12px;padding:12px 8px 10px;border-radius:18px;background:var(--bg)}.ow3 p{margin:0 4px 8px;font-size:.84rem;color:var(--mut)}.ow3 div{display:grid;gap:2px 0;text-align:center;align-items:center}.ow3 span{font-size:.8rem;color:var(--mut);white-space:nowrap}.ow3 svg{display:block;margin:0 auto}.ow3 b{font-size:.95rem}.ow3 em{font-style:normal;font-weight:700;font-size:.82rem;margin:4px 1.5px 0;padding:3px 0;border-radius:9px;background:var(--card);color:var(--fg)}.ow3 em.hi{background:#FFC928;color:#1B2430}.owp{display:flex;gap:8px;align-items:center;margin:12px 6px 0;font-size:.92rem}.owp i{flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#FFE38A 0 18%,#FFCA28 19% 52%,#F9A825 53%)}@media(max-width:360px){.ow3 span{font-size:.72rem}.ow3 svg{width:26px}}';
   document.head.appendChild(css);
@@ -371,7 +421,7 @@
     if (o.by === 'dark') why.push(S.dark);
     if (o.id !== 'car' && !(main && o.by !== 'air')) why.push(S.of(one(a.ratio)) + ' (' + S.grades[a.g] + ')');
     if (a.wx) {
-      if (o.by === 'temp') { var cold = o.id === 'laundry' || o.id === 'car'; why.push(f(cold ? S.temp : S.feels, Math.round(cold ? a.wx.t : a.wx.f) + '°C')); }
+      if (o.by === 'temp') { var cold = o.id === 'laundry' || o.id === 'car'; why.push(f(cold ? S.temp : S.feels, deg(cold ? a.wx.t : a.wx.f, a))); }
       var nx = a.wx.hours.filter(function (t) { return t.t > now && t.t < now + 24 * H && t.p > 0; })[0];
       if (wetCode(a.wx.code)) why.push(f(S.now, S.wx[wxIndex(a.wx.code)]) + ' (' + src + ')'); else if (nx) { var w = wall(nx.t, a.tz); why.push(S.wx[nx.p === 2 ? 5 : 4] + ' ' + f(S.at, S.hour(w.h, w.m)) + ' (' + src + ')'); }
       else if (o.id === 'laundry') { var ch = odds(o, a, now); if (ch) why.push(ch + ' (' + src + ')'); }
@@ -384,7 +434,7 @@
     var h = '';
     if (o.slots.length > 1) h += '<div class="ows">' + o.slots.map(function (s, i) { return '<u style="--k:' + DEEP[s.v] + (o.least != null && s.t !== o.least ? ';--o:.45' : '') + (s.t === o.least ? ';--r:inset 0 0 0 2px var(--fg)' : '') + '">' + (i % 3 === 0 ? pad(wall(s.t, a.tz).h) : '&nbsp;') + '</u>'; }).join('') + '</div>';
     if (o.by === 'pollen' && (o.id === 'window' || o.id === 'laundry')) h += '<p class="owe">' + esc(o.id === 'window' ? S.lace : S.inside) + '</p>';
-    var mm = o.id === 'window' && o.v !== NO && o.by !== 'pollen' ? mins(a, o.v) : null; if (mm) h += '<p class="owe"><strong>' + esc(f(S.open, mm)) + '</strong>' + (drier(a) ? '<br>' + esc(S.dry) : '') + '</p>';
+    var mm = o.id === 'window' && o.v !== NO && o.by !== 'pollen' ? mins(a, o.v) : null, b = o.v === SHORT ? brief(o, a) : ''; if (b && b !== phrase(o, a, Date.now()) && !mm) h += '<p class="owe"><strong>' + esc(cap(o, a, SHORT) ? f(S.now, b) : b) + '</strong></p>'; if (mm) h += '<p class="owe"><strong>' + esc(f(S.open, mm)) + '</strong>' + (drier(a) ? '<br>' + esc(S.dry) : '') + '</p>';
     return h;
   }
   function draw() {
@@ -396,14 +446,14 @@
     var says = a.age != null && a.age >= 6 ? [] : ids.map(function (i) { return say(i, a, now); });
     // the question of the page first, answered; then the air it rests on, then everything else
     var top = says.filter(function (s) { return s.id === HOME; })[0] || says[0], h = '';
-    if (top) h = '<div class="owa" style="background:' + TINT[top.v] + '"><svg class="oww" viewBox="0 0 108 108" aria-hidden="true">' + WHALE[top.v === YES ? 'happy' : top.v === NO && (top.by === 'air' || top.by === 'pollen') ? 'mask' : 'ok'] + '</svg><i style="background:' + DEEP[top.v] + '">' + (ICON[top.id] || '') + '</i><small>' + S.act[top.id] + '</small><strong>' + esc(phrase(top, a, now)) + '</strong><p>' + reasons(top, a, now, true) + '</p>' + more(top, a) + '</div>';
+    if (top) h = '<div class="owa" style="background:' + TINT[top.v] + '"><svg class="oww" viewBox="0 0 108 108" aria-hidden="true">' + WHALE[top.v === YES ? 'happy' : top.v === NO && (top.by === 'air' || top.by === 'pollen') ? 'mask' : 'ok'] + '</svg><i style="background:' + DEEP[top.v] + '">' + (ICON[top.id] || '') + '</i><small>' + S.act[top.id] + '</small><strong>' + esc(phrase(top, a, now)) + '</strong><p>' + reasons(top, a, now, true) + '</p>' + more(top, a) + source(top, a) + '</div>';
     var air = '<div class="owh" style="background:' + SKY[a.g] + (dark ? ';color:#212121' : '') + '"><b>' + esc(S.x(one(a.ratio))) + '</b><strong>' + S.air + S.grades[a.g] + '</strong>' + (n != null ? '<span>' + S.aqi + (n > 500 ? '500+' : n) + '</span>' : '') + (krN ? '<span>' + S.kr + S.krg[krN - 1] + '</span>' : '') +
       '<p>PM2.5 ' + (a.pm25 != null ? Math.round(a.pm25 * 10) / 10 : '–') + (a.pm10 != null ? ' · PM10 ' + Math.round(a.pm10) : '') + ' µg/m³ · ' + from + ' · ' + f(S.reading, S.hour(q.h, q.m)) + '</p></div>';
     var sea = pollenLine(a, now) + three(a, now), rest = says.filter(function (s) { return s !== top; }), g = '';
     if (rest.length) {
       g = '<h2>' + S.title + '</h2><div class="owg">' + rest.map(function (s) { return '<button data-id="' + s.id + '" aria-expanded="' + (open === s.id) + '" style="background:' + TINT[s.v] + '"><i style="background:' + DEEP[s.v] + '">' + (ICON[s.id] || '') + '</i><span><small>' + S.act[s.id] + '</small><em>' + esc(phrase(s, a, now)) + '</em></span></button>'; }).join('') + '</div>';
       var o = rest.filter(function (s) { return s.id === open; })[0];
-      g += o ? '<div class="owd"><b>' + S.act[o.id] + ' · ' + esc(phrase(o, a, now)) + '</b>' + more(o, a) + '<p>' + reasons(o, a, now) + '</p></div>' : '<p class="own">' + S.more + '</p>';
+      g += o ? '<div class="owd"><b>' + S.act[o.id] + ' · ' + esc(phrase(o, a, now)) + '</b>' + more(o, a) + '<p>' + reasons(o, a, now) + '</p>' + source(o, a) + '</div>' : '<p class="own">' + S.more + '</p>';
     }
     h += ja ? '<div class="owb">' + sea + '</div>' + air + '<div class="owb">' + g : air + '<div class="owb">' + g + sea;
     if (a.lim.indexOf('forecast') >= 0) h += '<p class="own">' + (a.cc === 'JP' && a.wx ? S.limJP : S.limited) + '</p>';
