@@ -28,7 +28,7 @@ var st=document.createElement("style"); st.textContent=FONT+CSS+WCSS; document.h
 function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e}
 function btn(c,x,f,p){var b=el("button",c,x); b.type="button"; if(p!=null) b.setAttribute("aria-pressed",p?"true":"false"); b.onclick=f; return b}
 var h0=false; try{h0=/h1[12]/.test(new Intl.DateTimeFormat(undefined,{hour:"numeric"}).resolvedOptions().hourCycle||"")}catch(e){}
-var S={c:1,t:0,s:0,look:0,tone:0,dec:0,h12:h0?1:0,snd:1,set:1500,w:0,h:0};
+var S={c:1,t:0,s:0,look:0,tone:0,dec:0,h12:h0?1:0,snd:1,set:1500}, SZ={}; try{SZ=JSON.parse(localStorage.getItem("fc1s")||"{}")||{}}catch(e){}
 try{var sv=JSON.parse(localStorage.getItem("fc1")||"{}"); for(var k in S) if(typeof sv[k]==="number") S[k]=sv[k]}catch(e){}
 var q0=new URLSearchParams(location.search); if(q0.has("timer")){var mm=parseFloat(q0.get("timer")); S.t=1; if(mm>0&&mm<1000) S.set=Math.round(mm*60)} if(q0.has("stopwatch")) S.s=1; if(!(S.c||S.t||S.s)) S.c=1;
 function save(){try{localStorage.setItem("fc1",JSON.stringify(S))}catch(e){}}
@@ -63,7 +63,10 @@ function frame(g){ if(g!==gen) return;
   if(S.t){var l=tleft(), ov=tm.run&&l<=0; put(dt,ov?"+"+durUp(-l,0):dur(Math.max(0,l),S.dec)); rt.classList.toggle("over",ov); rt.classList.toggle("off",!tm.run&&tm.left<S.set*1000); if(ov&&!tm.rang){tm.rang=true; [0,.25,.5,1.2,1.45,1.7].forEach(function(a){beep(a,a===.5||a===1.7?1320:880,.16)}); ui()}}
   if(S.s){var z=sw.acc+(sw.run?mono()-sw.at:0); put(ds,durUp(z,S.dec||2)); rs.classList.toggle("off",!sw.run&&z>0)}
   var le=[dc,ap,dt,ds].map(function(e){return e.textContent.length}).join(); if(fl||le!==lens){lens=le; fl=0; fit()}
-  title(); (pip||window).requestAnimationFrame(function(){frame(g)})}
+  title(); if(g!==gen) return; var w=pip||window, d1=delay(); if(d1<16) w.requestAnimationFrame(function(){frame(g)}); else w.setTimeout(function(){frame(g)},d1)}
+/* digits below the second need every frame. Seconds only: sleep until the next change, so a clock left open all day costs next to nothing */
+function delay(){if((S.dec&&(S.c||(S.t&&tm.run)))||(S.s&&sw.run)) return 0; var d=1000; if(S.c) d=Math.min(d,1001-((now()+off)%1000)); if(S.t&&tm.run){var l=tleft(); d=Math.min(d,l>0?((l%1000)||1000)+1:1001-((-l)%1000))} return Math.max(16,d)}
+var up=false; function kick(){if(up) frame(++gen)}
 function fit(){var rows=[[rc,dc,ap,S.c],[rt,dt,null,S.t],[rs,ds,null,S.s]].filter(function(x){return x[3]}), w=W.clientWidth*.94, h=(W.clientHeight-6)/rows.length; if(!w||!h) return;
   var k=rows.map(function(x){M.textContent=x[1].textContent.replace(/\d/g,"8"); var a=M.getBoundingClientRect().width/100; if(x[2]&&x[2].textContent){M.textContent=x[2].textContent; a+=M.getBoundingClientRect().width/100*.34+.34} return a}); M.textContent="";
   rows.forEach(function(x,i){x[0].style.fontSize=Math.max(12,Math.min(w/Math.max(k[i],rows.length>1?Math.max.apply(0,k)*.72:0),h*.94)).toFixed(1)+"px"})}
@@ -83,17 +86,17 @@ box.append(W); R.append(box,gone);
 if(can){big=btn("big","",float); big.innerHTML=ic; big.append(el("span","",T.float)); R.append(big)}
 else{no=el("p","no",phone?T.nophone:T.nosup); R.append(no); if(andr){var a=el("a","big"); a.href=T.url; a.append(el("span","",T.app)); R.append(a)}}
 R.append(row,tp,sp,el("hr"),op,co,lo,off1);
-function ui(){go.textContent=tm.run&&tleft()>0?T.pause:T.start; sg.textContent=sw.run?T.pause:T.start; fl=1}
+function ui(){go.textContent=tm.run&&tleft()>0?T.pause:T.start; sg.textContent=sw.run?T.pause:T.start; fl=1; kick()}
 function pr(b,v){b.setAttribute("aria-pressed",v?"true":"false")}
 function paint(){save(); W.className="fcw l"+S.look+(pre?" pre":""); W.style.background=TONE[S.tone][0]; W.style.color=TONE[S.tone][1]; if(pip) pip.document.body.style.background=TONE[S.tone][0];
   rc.hidden=!S.c; rt.hidden=!S.t; rs.hidden=!S.s; tp.hidden=!S.t; sp.hidden=!S.s; pr(bc,S.c); pr(bt,S.t); pr(bs,S.s); db.forEach(function(b,i){pr(b,S.dec===i)}); pr(bh,S.h12); pr(bn,S.snd); cb.forEach(function(b,i){pr(b,S.tone===i)}); kb.forEach(function(b,i){pr(b,S.look===i)}); h4.hidden=!(S.t||S.s); h4.style.display=h4.hidden?"none":"";
   var n=S.c+S.t+S.s; box.style.height=(n===1?132:n*92+14)+"px"; ui()}
-if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener("loadingdone",function(){fl=1});
-window.addEventListener("resize",function(){fl=1});
+if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener("loadingdone",function(){fl=1; kick()});
+window.addEventListener("resize",function(){fl=1; kick()});
 async function float(){ wake(); if(pip){pip.close(); return}
-  var n=S.c+S.t+S.s, p; try{p=await documentPictureInPicture.requestWindow({width:S.w||(n>1?330:400),height:S.w?S.h:(n>1?n*84+16:120)})}catch(e){off1.textContent=T.nosup; return}
+  var n=S.c+S.t+S.s, z=SZ[n], p; try{p=await documentPictureInPicture.requestWindow({width:z?z[0]:n>1?330:400,height:z?z[1]:n>1?n*84+16:120})}catch(e){off1.textContent=T.nosup; return}
   pip=p; var d=p.document, s=d.createElement("style"); d.documentElement.lang=L; d.title=T.clock; s.textContent=FONT+WCSS+"html,body{margin:0;height:100%;overflow:hidden}"; d.head.append(s); d.body.append(W); box.hidden=true; gone.hidden=false; big.lastChild.textContent=T.back; paint();
-  p.addEventListener("resize",function(){fl=1; S.w=p.innerWidth; S.h=p.innerHeight; save()}); if(d.fonts&&d.fonts.addEventListener) d.fonts.addEventListener("loadingdone",function(){fl=1});
+  p.addEventListener("resize",function(){SZ[S.c+S.t+S.s]=[p.innerWidth,p.innerHeight]; try{localStorage.setItem("fc1s",JSON.stringify(SZ))}catch(e){} fl=1; kick()}); if(d.fonts&&d.fonts.addEventListener) d.fonts.addEventListener("loadingdone",function(){fl=1; kick()});
   p.addEventListener("pagehide",function(){box.append(W); pip=null; box.hidden=false; gone.hidden=true; big.lastChild.textContent=T.float; paint(); frame(++gen)});
   frame(++gen)}
 /* ---- the page's own server stamps every answer with its clock, in whole seconds. Asking around the moment the second turns narrows it down ---- */
@@ -101,7 +104,7 @@ async function measure(){ off1.textContent=T.ck; var lo=-1e12,hi=1e12,n=0,bad=0,
   while(n<16&&bad<4&&hi-lo>24){ var wait=0; if(n>1){var s=(now()+(lo+hi)/2)%1000; wait=(1000-s)%1000; if(wait<12) wait+=1000; wait-=9} await new Promise(function(r){setTimeout(r,Math.max(n?25:0,wait))});
     var a=now(),r; try{r=await fetch("/robots.txt?ck="+(n===0?0:1),{method:"HEAD",cache:"no-store"})}catch(e){bad++; continue} var b=now(), h=r.headers.get("date"); if(!h||b-a>1500){bad++; continue}
     var D=Date.parse(h), l=D-b, u=D+1000-a; if(l>hi||u<lo){lo=-1e12; hi=1e12; bad++} lo=Math.max(lo,l); hi=Math.min(hi,u); n++ }
-  if(hi-lo>1500){off=drift; off1.textContent=""; return} off=(lo+hi)/2; var e=Math.max(.01,(hi-lo)/2000), dv=(Date.now()-now()-off)/1000, A=Math.abs(dv), b0=el("b","",A<.05?T.same:(dv>0?T.fast:T.slow).replace("{s}",num(A,A<10?2:0))); off1.textContent=""; off1.append(b0," "+T.err.replace("{e}",num(e,2)))}
+  if(hi-lo>1500){off=drift; off1.textContent=""; return} off=(lo+hi)/2; var e=Math.max(.01,(hi-lo)/2000), dv=(kick(),(Date.now()-now()-off)/1000), A=Math.abs(dv), b0=el("b","",A<.05?T.same:(dv>0?T.fast:T.slow).replace("{s}",num(A,A<10?2:0))); off1.textContent=""; off1.append(b0," "+T.err.replace("{e}",num(e,2)))}
 var qb=document.getElementById("fcq"); if(qb&&!phone){var qi=el("img"); qi.src="/assets/fl/qr.svg"; qi.width=qi.height=132; qi.alt="Google Play"; qi.loading="lazy"; qi.style.cssText="border-radius:14px;border:1px solid #0002"; qb.append(qi)}
-paint(); frame(++gen); measure(); setInterval(function(){if(!document.hidden) measure()},1200000);
+paint(); up=true; frame(++gen); measure(); setInterval(function(){if(!document.hidden) measure()},1200000);
 })();
